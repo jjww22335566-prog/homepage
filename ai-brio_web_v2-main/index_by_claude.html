@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiBrio — Brand UI Kit</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-kr-body);-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ── Layout ─────────────────────────────────────────── */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  @media (max-width:640px){ .wrap{padding:0 20px} }
+
+  /* ── Header / Nav ───────────────────────────────────── */
+  .hdr{position:sticky;top:0;z-index:20;background:rgba(253,252,248,.88);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--color-border-light)}
+  .hdr-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--font-en-display);font-weight:700;font-size:22px;letter-spacing:-.03em;color:var(--color-primary)}
+  .nav{display:flex;gap:28px;align-items:center}
+  .nav a{font-family:var(--font-kr-body);font-size:14px;font-weight:500;color:var(--color-text-secondary);transition:color .2s ease}
+  .nav a:hover{color:var(--color-primary)}
+  .nav .cta{font-size:14px;font-weight:500;padding:0 16px;height:38px;display:inline-flex;align-items:center;border-radius:8px;background:var(--color-primary);color:#fff;transition:background .2s ease}
+  .nav .cta:hover{background:var(--color-primary-dark)}
+  @media (max-width:760px){ .nav a:not(.cta){display:none} }
+
+  /* ── Hero ───────────────────────────────────────────── */
+  .hero{position:relative;padding:88px 0 96px;background:
+    radial-gradient(900px 500px at -5% -10%, rgba(45,106,79,.16) 0%, transparent 55%),
+    radial-gradient(900px 600px at 110% -5%, rgba(221,161,94,.20) 0%, transparent 55%),
+    linear-gradient(180deg, #F4F0E7 0%, #FDFCF8 100%);
+    border-bottom:1px solid var(--color-border-light);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:40px} }
+  .eyebrow{font-family:var(--font-en-display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary-dark);display:inline-flex;align-items:center;gap:8px}
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--color-primary-dark)}
+  h1.hero-title{font-family:var(--font-kr-headline);font-size:clamp(34px,5.2vw,58px);font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--color-text-primary);margin:16px 0 20px;text-wrap:pretty}
+  h1.hero-title em{font-style:normal;color:var(--color-primary-dark);background:linear-gradient(to bottom, transparent 62%, rgba(221,161,94,.32) 62%)}
+  .hero-sub{font-size:17px;line-height:1.75;color:var(--color-text-secondary);max-width:540px;margin:0 0 28px}
+  .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-meta{margin-top:28px;display:flex;gap:20px;font-family:var(--font-mono);font-size:11px;color:var(--color-text-muted);letter-spacing:.04em}
+  .hero-meta span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--color-primary);margin-right:8px;transform:translateY(-2px)}
+
+  /* Hero visual card */
+  .hero-visual{position:relative}
+  .hv-card{background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:16px;padding:22px;box-shadow:0 10px 40px rgba(27,67,50,.10);position:relative}
+  .hv-img{aspect-ratio:4/5;border-radius:12px;background:
+    radial-gradient(circle at 30% 20%, rgba(221,161,94,.4), transparent 55%),
+    radial-gradient(circle at 70% 80%, rgba(45,106,79,.35), transparent 55%),
+    linear-gradient(135deg, #F0EDE5 0%, #E8F0EB 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .hv-img svg{width:58%;color:rgba(27,67,50,.75)}
+  .hv-caption{position:absolute;inset:auto 16px 16px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--color-text-secondary);display:flex;align-items:center;gap:10px;border:1px solid var(--color-border-light)}
+  .hv-caption .hv-dot{width:8px;height:8px;border-radius:50%;background:var(--color-primary);box-shadow:0 0 0 4px rgba(45,106,79,.15)}
+  .hv-meta{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+  .hv-meta b{font-family:var(--font-en-display);font-size:13px;font-weight:600;color:var(--color-text-primary);letter-spacing:0}
+  .hv-meta span{font-family:var(--font-mono);font-size:10px;color:var(--color-text-muted);letter-spacing:.04em}
+
+  /* ── Buttons (shared) ───────────────────────────────── */
+  .btn{font-family:var(--font-kr-body);font-weight:500;font-size:15px;border-radius:8px;border:none;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:8px;padding:0 22px;height:48px;letter-spacing:0}
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:var(--color-primary);color:#fff}
+  .btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,67,50,.18)}
+  .btn-accent{background:var(--color-accent-dark);color:#1A1A1A}
+  .btn-accent:hover{background:var(--color-accent);transform:translateY(-1px);box-shadow:0 6px 20px rgba(188,138,95,.28)}
+  .btn-secondary{background:transparent;color:var(--color-primary-dark);border:1.5px solid var(--color-primary)}
+  .btn-secondary:hover{background:var(--color-primary-subtle)}
+  .btn-ghost{background:transparent;color:var(--color-text-secondary)}
+  .btn-ghost:hover{background:var(--color-surface-warm)}
+
+  /* ── Sections ───────────────────────────────────────── */
+  section{padding:80px 0}
+  .sec-head{max-width:720px;margin:0 auto 48px;text-align:center}
+  .sec-head .eyebrow{justify-content:center;margin-bottom:12px}
+  .sec-head .eyebrow::before{margin:0 auto}
+  h2.sec-title{font-family:var(--font-kr-headline);font-size:clamp(28px,3.5vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--color-text-primary);margin:0 0 14px;text-wrap:balance}
+  .sec-sub{font-size:16px;line-height:1.75;color:var(--color-text-secondary);margin:0}
+
+  /* ── Track banners (DTx / Product) ──────────────────── */
+  .tracks{background:var(--color-surface-warm);border-block:1px solid var(--color-border-light)}
+  .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){ .track-grid{grid-template-columns:1fr} }
+  .track{position:relative;background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:16px;padding:36px;overflow:hidden;transition:transform .3s ease, box-shadow .3s ease;cursor:pointer}
+  .track:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(27,67,50,.12)}
+  .track::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none}
+  .track.dtx::before{background:radial-gradient(500px 300px at 100% 0%, rgba(45,106,79,.10), transparent 60%)}
+  .track.prod::before{background:radial-gradient(500px 300px at 100% 0%, rgba(221,161,94,.14), transparent 60%)}
+  .track-chip{font-family:var(--font-en-display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;width:fit-content}
+  .track.dtx .track-chip{background:var(--color-primary-subtle);color:var(--color-primary-dark)}
+  .track.prod .track-chip{background:var(--color-accent-subtle);color:var(--color-warning)}
+  .track h3{font-family:var(--font-kr-headline);font-size:30px;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:16px 0 12px;color:var(--color-text-primary)}
+  .track p{font-size:15px;line-height:1.75;color:var(--color-text-secondary);margin:0 0 28px;max-width:360px}
+  .track-link{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;position:relative;z-index:1}
+  .track.dtx .track-link{color:var(--color-primary-dark)}
+  .track.prod .track-link{color:var(--color-warning)}
+  .track-link svg{transition:transform .2s ease}
+  .track:hover .track-link svg{transform:translateX(3px)}
+  .track-icon{position:absolute;top:32px;right:32px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .track.dtx .track-icon{background:var(--color-primary-subtle);color:var(--color-primary-dark)}
+  .track.prod .track-icon{background:var(--color-accent-subtle);color:var(--color-warning)}
+
+  /* ── Trust strip ────────────────────────────────────── */
+  .trust{background:var(--color-bg)}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:760px){ .trust-grid{grid-template-columns:1fr} }
+  .trust-card{background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .2s ease}
+  .trust-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .trust-icn{width:48px;height:48px;border-radius:14px;background:var(--color-primary-subtle);color:var(--color-primary-dark);display:flex;align-items:center;justify-content:center}
+  .trust-card h4{font-family:var(--font-kr-body);font-weight:600;font-size:18px;color:var(--color-text-primary);margin:0;letter-spacing:0}
+  .trust-card p{font-size:14px;line-height:1.7;color:var(--color-text-secondary);margin:0}
+
+  /* ── Product teaser ─────────────────────────────────── */
+  .teaser{background:var(--color-surface-warm)}
+  .teaser-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media (max-width:860px){ .teaser-grid{grid-template-columns:1fr} }
+  .teaser-img{aspect-ratio:5/4;border-radius:16px;background:
+    radial-gradient(circle at 30% 30%, rgba(221,161,94,.35), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(45,106,79,.28), transparent 55%),
+    linear-gradient(135deg, #FDFCF8 0%, #F0EDE5 100%);display:flex;align-items:center;justify-content:center;border:1px solid var(--color-border-light)}
+  .teaser-img svg{width:42%;color:rgba(27,67,50,.7)}
+  .teaser-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-kr-body);font-weight:500;font-size:12px;padding:4px 10px;border-radius:4px;background:var(--color-primary-subtle);color:var(--color-primary-dark);width:fit-content;margin-bottom:16px}
+  .teaser-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--color-primary)}
+  .teaser h3{font-family:var(--font-kr-headline);font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px;color:var(--color-text-primary)}
+  .teaser p{font-size:15px;line-height:1.75;color:var(--color-text-secondary);margin:0 0 18px}
+  .teaser ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:10px}
+  .teaser li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+  .teaser li svg{flex-shrink:0;margin-top:3px;color:var(--color-primary)}
+
+  /* ── Footer ─────────────────────────────────────────── */
+  footer{background:var(--color-primary-dark);color:rgba(255,255,255,.78);padding:56px 0 28px}
+  .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  @media (max-width:760px){ .ft-grid{grid-template-columns:1fr 1fr} }
+  footer .logo{color:#fff;margin-bottom:12px;display:block}
+  .ft-about{font-size:14px;line-height:1.7;color:rgba(255,255,255,.7);max-width:280px}
+  .ft-col h5{font-family:var(--font-en-display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+  .ft-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .ft-col a{font-size:14px;color:rgba(255,255,255,.7);transition:color .2s ease}
+  .ft-col a:hover{color:#fff}
+  .ft-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .ft-bottom, .ft-bottom *{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.55)}
+
+  /* ── Kit label (design-system watermark) ────────────── */
+  .kit-strip{background:var(--color-primary-dark);color:rgba(255,255,255,.7);padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+  .kit-strip b{color:#fff;font-weight:600}
+</style>
+</head>
+<body class="aibrio" data-screen-label="AiBrio UI Kit">
+
+<div class="kit-strip"><b>AiBrio Design System v1.2</b> &nbsp;·&nbsp; UI Kit · Brand Landing surface · 2026</div>
+
+<!-- ========== HEADER ========== -->
+<header class="hdr">
+  <div class="wrap hdr-inner">
+    <a href="#" class="logo">AiBrio</a>
+    <nav class="nav">
+      <a href="#brand">브랜드</a>
+      <a href="#dtx">DTx</a>
+      <a href="#product">제품</a>
+      <a href="#research">연구</a>
+      <a href="#contact" class="cta">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Brand Portal · Est. 2025</span>
+      <h1 class="hero-title">재활 과학의 <em>증거</em>를<br>일상의 돌봄으로</h1>
+      <p class="hero-sub">아이브리오(AiBrio)는 소아재활 전문의의 문제의식에서 출발해,<br>디지털 치료기기(DTx)와 돌봄 제품의 두 트랙을 함께 진행합니다.</p>
+      <div class="hero-ctas">
+        <a href="#dtx" class="btn btn-primary">DTx 기술 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="#product" class="btn btn-secondary">제품 살펴보기</a>
+      </div>
+      <div class="hero-meta">
+        <span>Sage · Amber · Warm White</span>
+        <span>MaruBuri / Pretendard</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card">
+        <div class="hv-img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="hv-caption"><span class="hv-dot"></span>전문의 개발 · 증거 기반 돌봄</div>
+        </div>
+        <div class="hv-meta"><b>Brand Promise</b><span>v1.2 · 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRACK BANNERS ========== -->
+<section class="tracks">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Two Tracks</span>
+      <h2 class="sec-title">두 개의 트랙, 하나의 문제의식</h2>
+      <p class="sec-sub">디지털 치료기기(DTx)와 돌봄 제품은 별도 트랙으로 안내하고,<br>각 트랙의 운영·연구 정보는 공개 가능한 범위 내에서만 노출합니다.</p>
+    </div>
+    <div class="track-grid">
+      <a href="#dtx" class="track dtx" id="dtx">
+        <div class="track-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.9 1.4"/><path d="M6 11.5a3 3 0 1 0 3.9 4"/><path d="M12 5a3 3 0 1 1 5.9 1.4"/><path d="M18 11.5a3 3 0 1 1-3.9 4"/><path d="M12 5v17"/></svg></div>
+        <span class="track-chip">· 연구·개발 중</span>
+        <h3>DTx — 디지털 치료기기</h3>
+        <p>AI 기반 신체-모션인식 기술을 활용한 소아 재활치료 프로그램을 연구·개발 중입니다.</p>
+        <span class="track-link">기술·연구 영역 보기
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </span>
+      </a>
+      <a href="#product" class="track prod" id="product">
+        <div class="track-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span class="track-chip">· 생활용 제품</span>
+        <h3>제품 — 돌봄 환경 제품</h3>
+        <p>실제 돌봄 환경을 고려해 설계한 바디매트리스 라인업을 공식 스토어에서 안내합니다.</p>
+        <span class="track-link">제품 살펴보기
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUST STRIP ========== -->
+<section class="trust" id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why AiBrio</span>
+      <h2 class="sec-title">증거 기반의 돌봄을 고민합니다</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4"/><path d="M11 2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0 2-2V4"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></div>
+        <h4>전문의 개발</h4>
+        <p>소아재활을 담당하는 재활의학과 전문의의 문제의식에서 출발한 제품·기술 기획.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div>
+        <h4>연구·특허 기반</h4>
+        <p>공개 가능한 범위 내에서 국내 특허·연구과제 정보를 단계적으로 안내합니다.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h4>돌봄 환경 고려</h4>
+        <p>병원이 아닌 일상 돌봄 환경에 맞는 사용 맥락을 우선해 설계합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCT TEASER ========== -->
+<section class="teaser">
+  <div class="wrap teaser-grid">
+    <div class="teaser-img">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M8 18v2M16 18v2"/></svg>
+    </div>
+    <div>
+      <span class="teaser-tag"><span class="dot"></span>Product Teaser · 생활용</span>
+      <h3>아이브레인 바디매트리스</h3>
+      <p>영유아의 돌봄 환경을 고려해 설계한 바디매트리스입니다. 소재·규격·배송 정보는 공식 스토어의 상세 페이지에서 확인할 수 있습니다.</p>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>사용 맥락을 고려한 설계</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>보관·휴대를 돕는 보조 액세서리 안내</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>KC 안전 인증 기반의 생활용 제품</li>
+      </ul>
+      <a href="#" class="btn btn-accent">제품 상세 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <span class="logo">AiBrio</span>
+        <p class="ft-about">㈜아이브리오는 재활의학의 증거를 일상의 돌봄으로 연결하는 브랜드입니다. 공개 가능한 범위 내에서 제품과 연구 정보를 안내합니다.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Brand</h5>
+        <ul><li><a href="#">회사 소개</a></li><li><a href="#">대표자 소개</a></li><li><a href="#">뉴스</a></li></ul>
+      </div>
+      <div class="ft-col">
+        <h5>Tracks</h5>
+        <ul><li><a href="#">DTx 기술</a></li><li><a href="#">연구·임상</a></li><li><a href="#">제품 스토어</a></li></ul>
+      </div>
+      <div class="ft-col">
+        <h5>Support</h5>
+        <ul><li><a href="#">제품 문의</a></li><li><a href="#">DTx·제휴 문의</a></li><li><a href="#">고객지원</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 ㈜아이브리오 · AiBrio Inc.</span>
+      <span>v1.2 · 공개 가능한 범위 내 안내</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

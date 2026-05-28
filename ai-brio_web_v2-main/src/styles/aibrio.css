@@ -1,0 +1,175 @@
+/* ============================================================
+   AiBrio Design System v1.2 — CSS Custom Properties
+   Organic Warmth + Serif Authority (A+C Hybrid)
+   ============================================================ */
+
+.aibrio {
+  /* ── Base Typography ─────────────────────────────────────── */
+  font-family: var(--font-kr-body);
+
+  /* ── Colors: Primary ─────────────────────────────────────── */
+  --color-primary:        #2D6A4F;
+  --color-primary-light:  #40916C;
+  --color-primary-dark:   #1B4332;
+  --color-primary-subtle: #E8F0EB;
+
+  /* ── Colors: Accent ──────────────────────────────────────── */
+  --color-accent:         #DDA15E;
+  --color-accent-light:   #E8BD85;
+  --color-accent-dark:    #BC8A5F;
+  --color-accent-subtle:  #FDF3E4;
+
+  /* ── Colors: Neutral ─────────────────────────────────────── */
+  --color-bg:             #FDFCF8;
+  --color-surface:        #FFFFFF;
+  --color-surface-warm:   #F0EDE5;
+  --color-border:         #E2DED5;
+  --color-border-light:   #EDE9DF;
+
+  /* ── Colors: Text ────────────────────────────────────────── */
+  --color-text-primary:   #1A1A1A;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted:     #6B6B6B;
+  --color-text-inverse:   #FFFFFF;
+  --color-text-on-primary:#FFFFFF;
+  --color-text-on-accent: #1A1A1A;
+
+  /* ── Colors: Semantic ────────────────────────────────────── */
+  --color-success:        #3C8F66;
+  --color-warning:        #3D2E0A;
+  --color-warning-bg:     #FDF3E4;
+  --color-error:          #C1292E;
+  --color-info:           #3A7CA5;
+
+  /* ── Semantic Aliases ────────────────────────────────────── */
+  --color-focus-ring:               var(--color-primary);
+  --color-focus-ring-soft:          var(--color-primary-subtle);
+  --color-button-primary-bg:        var(--color-primary);
+  --color-button-primary-bg-hover:  var(--color-primary-dark);
+  --color-button-primary-bg-active: var(--color-primary-dark);
+  --color-button-accent-bg:         var(--color-accent-dark);
+  --color-button-accent-bg-hover:   var(--color-accent);
+  --color-button-accent-bg-active:  var(--color-accent-dark);
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-kr-headline: 'MaruBuri', 'Noto Serif KR', serif;
+  --font-kr-body:     'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-en-display:  'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-en-body:     'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-mono:        'JetBrains Mono', 'Menlo', monospace;
+
+  /* ── Spacing (8px base) ──────────────────────────────────── */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 80px;
+  --space-9: 96px;
+
+  /* ── Border Radius ───────────────────────────────────────── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-xl: 0 8px 32px rgba(0,0,0,0.12);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --duration-instant: 100ms;
+  --duration-fast:    200ms;
+  --duration-normal:  300ms;
+  --duration-slow:    400ms;
+  --ease-out:     cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in:      cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-in-out:  cubic-bezier(0.42, 0, 0.58, 1);
+
+  /* ── Z-index ─────────────────────────────────────────────── */
+  --z-skeleton:        1;
+  --z-floating-cs:     900;
+  --z-header:          1000;
+  --z-header-dropdown: 1100;
+  --z-mobile-drawer:   1500;
+  --z-overlay-backdrop:1800;
+  --z-tooltip:         1900;
+  --z-modal:           2000;
+  --z-toast:           2100;
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --container-max:            1200px;
+  --header-height-mobile:     56px;
+  --header-height-mobile-s:   48px;
+  --header-height-desktop:    80px;
+  --header-height-desktop-s:  56px;
+}
+
+/* ── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .aibrio * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus visible ─────────────────────────────────────────── */
+.aibrio *:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Skip link ─────────────────────────────────────────────── */
+.aibrio .skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  clip: rect(0 0 0 0);
+  z-index: var(--z-header-dropdown);
+  transition: clip var(--duration-fast) var(--ease-out);
+}
+.aibrio .skip-link:focus-visible {
+  clip: auto;
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Shimmer keyframe ──────────────────────────────────────── */
+@keyframes aibrio-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.aibrio .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-border-light) 25%,
+    var(--color-surface-warm) 50%,
+    var(--color-border-light) 75%
+  );
+  background-size: 200% 100%;
+  animation: aibrio-shimmer 1.5s linear infinite;
+  border-radius: var(--radius-sm);
+}
+
+.aibrio-eyebrow {
+  font-family: var(--font-kr-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-primary-dark);
+}

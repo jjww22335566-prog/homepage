@@ -1,0 +1,4284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiBrio Design System — Preview</title>
+
+<!-- MaruBuri: KR headlines -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MaruBuri:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Pretendard: KR body -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<!-- Cabinet Grotesk + Plus Jakarta Sans: English -->
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700&f[]=plus-jakarta-sans@400,500,600,700&display=swap" rel="stylesheet">
+
+<!-- JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* ============================================================
+   CSS Custom Properties — AiBrio Design System v1.2
+   ============================================================ */
+:root {
+  /* Colors - Primary */
+  --color-primary: #2D6A4F;
+  --color-primary-light: #40916C;
+  --color-primary-dark: #1B4332;
+  --color-primary-subtle: #E8F0EB;
+
+  /* Colors - Accent */
+  --color-accent: #DDA15E;
+  --color-accent-light: #E8BD85;
+  --color-accent-dark: #BC8A5F;
+  --color-accent-subtle: #FDF3E4;
+
+  /* Colors - Neutral */
+  --color-bg: #FDFCF8;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F0EDE5;
+  --color-border: #E2DED5;
+  --color-border-light: #EDE9DF;
+
+  /* Colors - Text */
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #6B6B6B;
+  --color-text-inverse: #FFFFFF;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #1A1A1A;
+
+  /* Colors - Semantic */
+  --color-success: #3C8F66;
+  --color-warning: #8E5A20;
+  --color-warning-bg: #FDF3E4;
+  --color-error: #C1292E;
+  --color-info: #3A7CA5;
+
+  /* Semantic aliases */
+  --color-focus-ring: var(--color-primary);
+  --color-focus-ring-soft: var(--color-primary-subtle);
+  --color-button-primary-bg: var(--color-primary);
+  --color-button-primary-bg-hover: var(--color-primary-dark);
+  --color-button-primary-bg-active: var(--color-primary-dark);
+  --color-button-accent-bg: var(--color-accent-dark);
+  --color-button-accent-bg-hover: var(--color-accent);
+  --color-button-accent-bg-active: var(--color-accent-dark);
+
+  /* Typography */
+  --font-kr-headline: 'MaruBuri', 'Noto Serif KR', serif;
+  --font-kr-body: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-en-display: 'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-en-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 80px;
+  --space-9: 96px;
+
+  /* Radius — UPDATED v1.2 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-xl: 0 8px 32px rgba(0,0,0,0.12);
+
+  /* Motion */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+
+  /* Z-index */
+  --z-skeleton: 1;
+  --z-floating-cs: 900;
+  --z-header: 1000;
+  --z-header-dropdown: 1100;
+  --z-mobile-drawer: 1500;
+  --z-overlay-backdrop: 1800;
+  --z-tooltip: 1900;
+  --z-modal: 2000;
+  --z-toast: 2100;
+
+  /* Layout — UPDATED v1.2 */
+  --container-max: 1200px;
+  --breakpoint-mobile: 375px;
+  --breakpoint-mobile-l: 428px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-desktop-l: 1440px;
+  --header-height-mobile: 56px;
+  --header-height-mobile-shrunk: 48px;
+  --header-height-desktop: 80px;
+  --header-height-desktop-shrunk: 56px;
+}
+
+/* ============================================================
+   Base Reset & Body
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-kr-body);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform var(--duration-fast) var(--ease-out);
+  z-index: var(--z-header-dropdown);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+:where(
+  .btn,
+  .accordion__trigger,
+  .demo-tab,
+  .dropdown-trigger,
+  .demo-page-btn,
+  .demo-qty-btn,
+  .modal-demo-close,
+  .demo-link,
+  .sidebar-nav__link,
+  .demo-carousel-dot,
+  .demo-carousel-thumb,
+  .tooltip-anchor__trigger
+):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Layout: Sidebar Nav + Main Content
+   ============================================================ */
+.page-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar-nav {
+  position: sticky;
+  top: 0;
+  width: 240px;
+  min-width: 240px;
+  height: 100vh;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-light);
+  padding: var(--space-5) var(--space-3);
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-nav__brand {
+  font-family: var(--font-en-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-1);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav__sub {
+  font-family: var(--font-kr-body);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+  letter-spacing: 0.03em;
+}
+
+.sidebar-nav__list {
+  list-style: none;
+}
+
+.sidebar-nav__item {
+  margin-bottom: var(--space-1);
+}
+
+.sidebar-nav__link {
+  display: block;
+  font-family: var(--font-kr-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+  line-height: 1.5;
+}
+
+.sidebar-nav__link:hover {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.sidebar-nav__link.active {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-7) var(--space-4);
+  max-width: calc(var(--container-max) + var(--space-4) * 2);
+}
+
+/* ============================================================
+   Section Containers
+   ============================================================ */
+.ds-section {
+  margin-bottom: var(--space-8);
+  scroll-margin-top: var(--space-4);
+}
+
+.ds-section__header {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.ds-section__title {
+  font-family: var(--font-en-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ds-section__desc {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.ds-subsection {
+  margin-bottom: var(--space-6);
+}
+
+.ds-subsection__title {
+  font-family: var(--font-kr-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   Color Palette
+   ============================================================ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.color-swatch {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.color-swatch:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.color-swatch__preview {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2);
+}
+
+.color-swatch__preview--text-light .color-swatch__hex {
+  color: rgba(255,255,255,0.9);
+}
+
+.color-swatch__preview--text-dark .color-swatch__hex {
+  color: rgba(26,26,26,0.7);
+}
+
+.color-swatch__hex {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.color-swatch__info {
+  padding: var(--space-2) var(--space-3);
+}
+
+.color-swatch__name {
+  font-family: var(--font-kr-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.color-swatch__token {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.type-row:last-child { border-bottom: none; }
+
+.type-row__label {
+  width: 100px;
+  min-width: 100px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.type-row__sample {
+  flex: 1;
+  color: var(--color-text-primary);
+  min-width: 0;
+}
+
+.type-row__meta {
+  width: 200px;
+  min-width: 200px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: right;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+.type-display {
+  font-family: var(--font-kr-headline);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.type-h1 {
+  font-family: var(--font-kr-headline);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.type-h2 {
+  font-family: var(--font-kr-headline);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.type-h3 {
+  font-family: var(--font-kr-headline);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.type-h4 {
+  font-family: var(--font-kr-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-body {
+  font-family: var(--font-kr-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.type-body-bold {
+  font-family: var(--font-kr-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.type-small {
+  font-family: var(--font-kr-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.type-caption {
+  font-family: var(--font-kr-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.type-overline {
+  font-family: var(--font-en-display);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Font specimen cards */
+.font-specimens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.font-specimen {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+}
+
+.font-specimen__role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.font-specimen__name {
+  font-family: var(--font-kr-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.font-specimen__sample {
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.font-specimen__sample--kr-headline { font-family: var(--font-kr-headline); font-weight: 600; }
+.font-specimen__sample--kr-body { font-family: var(--font-kr-body); font-weight: 400; font-size: 24px; }
+.font-specimen__sample--en-display { font-family: var(--font-en-display); font-weight: 700; }
+.font-specimen__sample--en-body { font-family: var(--font-en-body); font-weight: 400; font-size: 24px; }
+.font-specimen__sample--mono { font-family: var(--font-mono); font-weight: 400; font-size: 20px; }
+
+.font-specimen__fallback {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   Spacing Scale
+   ============================================================ */
+.spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.spacing-row__label {
+  width: 100px;
+  min-width: 100px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.spacing-row__value {
+  width: 40px;
+  min-width: 40px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.spacing-row__bar {
+  height: 24px;
+  background: var(--color-primary-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.btn-row__label {
+  width: 80px;
+  min-width: 80px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-family: var(--font-kr-body);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              transform var(--duration-instant) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--color-button-primary-bg);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-lg);
+}
+.btn--primary:hover { background: var(--color-button-primary-bg-hover); }
+.btn--primary:active { background: var(--color-button-primary-bg-active); transform: scale(0.98); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+}
+.btn--secondary:hover { background: var(--color-primary-subtle); }
+
+.btn--accent {
+  background: var(--color-button-accent-bg);
+  color: var(--color-text-on-accent);
+  border-radius: var(--radius-lg);
+}
+.btn--accent:hover { background: var(--color-button-accent-bg-hover); }
+.btn--accent:active { background: var(--color-button-accent-bg-active); transform: scale(0.98); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+}
+.btn--ghost:hover { background: var(--color-surface-warm); }
+
+.btn--disabled {
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-lg);
+  cursor: not-allowed;
+}
+
+.btn--lg { height: 48px; padding: 0 24px; font-size: 15px; }
+.btn--md { height: 40px; padding: 0 20px; font-size: 14px; }
+.btn--sm { height: 32px; padding: 0 16px; font-size: 13px; }
+
+.btn--icon {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+}
+.btn--icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.card--elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.card--hover:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card__image {
+  width: 100%;
+  height: 160px;
+  background: var(--color-surface-warm);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.card__title {
+  font-family: var(--font-kr-headline);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--space-1);
+}
+
+.card__body {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.card__label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+  padding: 2px var(--space-1);
+  background: var(--color-surface-warm);
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Form Inputs
+   ============================================================ */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.input-group__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.input-group__hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.input-group__error {
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+.input {
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0 var(--space-3);
+  font-family: var(--font-kr-body);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus { border-color: var(--color-primary); }
+
+.input:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 5px var(--color-focus-ring-soft);
+}
+
+.input--error {
+  border: 2px solid var(--color-error);
+}
+
+.input--error:focus-visible {
+  box-shadow: 0 0 0 3px rgba(193, 41, 46, 0.1);
+}
+
+/* ============================================================
+   Trust Badges
+   ============================================================ */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.trust-item:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.trust-item__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-item__icon--primary {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.trust-item__icon--accent {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.trust-item__text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.trust-item__sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* ============================================================
+   Sample Hero
+   ============================================================ */
+.hero-sample {
+  background: linear-gradient(135deg, rgba(45, 106, 79, 0.14) 0%, var(--color-bg) 42%, rgba(188, 138, 95, 0.18) 100%);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6) var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-sample::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(27, 67, 50, 0.02) 0%, transparent 50%, rgba(188, 138, 95, 0.04) 100%);
+  pointer-events: none;
+}
+
+.hero-sample__text { position: relative; z-index: 1; }
+
+.hero-sample__overline {
+  font-family: var(--font-en-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+.hero-sample__headline {
+  font-family: var(--font-kr-headline);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.hero-sample__body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  max-width: 440px;
+}
+
+.hero-sample__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.hero-sample__visual {
+  position: relative;
+  z-index: 1;
+  height: 280px;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-sample__visual-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Sample Product Card
+   ============================================================ */
+.product-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.product-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.product-card__image {
+  width: 100%;
+  height: 200px;
+  background: var(--color-surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.product-card__image-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  font-family: var(--font-kr-body);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.product-card__badge--accent {
+  background: var(--color-accent-dark);
+  color: var(--color-text-on-accent);
+}
+
+.product-card__badge--primary {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-dark);
+}
+
+.product-card__info {
+  padding: var(--space-3);
+}
+
+.product-card__title {
+  font-family: var(--font-kr-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  margin-bottom: var(--space-1);
+}
+
+.product-card__subtitle {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.product-card__price {
+  font-family: var(--font-en-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card__price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.product-card__tags {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.tag {
+  font-family: var(--font-kr-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.tag--primary {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.tag--accent {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+/* ============================================================
+   Tags/Badges row
+   ============================================================ */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.badge {
+  font-family: var(--font-kr-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.badge--primary { background: var(--color-primary-subtle); color: var(--color-primary); }
+.badge--accent { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge--active { background: var(--color-primary); color: white; }
+.badge--pending { background: var(--color-border); color: var(--color-text-muted); }
+.badge--trust { background: var(--color-primary-subtle); color: var(--color-primary-dark); border-radius: var(--radius-md); }
+
+/* ============================================================
+   Breadcrumb / Notice / Empty State / Tooltip
+   ============================================================ */
+.breadcrumb-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb-demo__link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb-demo__link:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.breadcrumb-demo__current {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.notice-demo {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  border: 1px solid transparent;
+}
+
+.notice-demo__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notice-demo__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.notice-demo__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.notice-demo--info {
+  background: rgba(58, 124, 165, 0.08);
+  border-color: rgba(58, 124, 165, 0.18);
+}
+
+.notice-demo--info .notice-demo__icon { color: var(--color-info); }
+
+.notice-demo--warning {
+  background: var(--color-warning-bg);
+  border-color: rgba(142, 90, 32, 0.18);
+}
+
+.notice-demo--warning .notice-demo__icon { color: var(--color-warning); }
+
+.notice-demo--error {
+  background: rgba(193, 41, 46, 0.08);
+  border-color: rgba(193, 41, 46, 0.18);
+}
+
+.notice-demo--error .notice-demo__icon { color: var(--color-error); }
+
+.empty-state-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+}
+
+.empty-state-demo__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.empty-state-demo__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.empty-state-demo__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 360px;
+}
+
+.tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.tooltip-anchor__trigger {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+
+.tooltip-anchor__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-2));
+  transform: translateX(-50%);
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  z-index: var(--z-tooltip);
+  box-shadow: var(--shadow-md);
+}
+
+.stock-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-pill--ok {
+  background: rgba(60, 143, 102, 0.12);
+  color: var(--color-success);
+}
+
+.stock-pill--low {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.stock-pill--out {
+  background: rgba(193, 41, 46, 0.08);
+  color: var(--color-error);
+}
+
+/* ============================================================
+   Accordion
+   ============================================================ */
+.accordion {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.accordion__item:last-child {
+  border-bottom: none;
+}
+
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  font-family: var(--font-kr-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.accordion__trigger:hover {
+  background: var(--color-surface-warm);
+}
+
+.accordion__trigger svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  transition: transform 200ms ease-out;
+  flex-shrink: 0;
+}
+
+.accordion__item--expanded .accordion__trigger {
+  background: var(--color-surface);
+}
+
+.accordion__item--expanded .accordion__trigger svg {
+  transform: rotate(90deg);
+}
+
+.accordion__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease-out;
+}
+
+.accordion__item--expanded .accordion__body {
+  max-height: 300px;
+}
+
+.accordion__body-inner {
+  padding: 0 var(--space-4) var(--space-4);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.accordion__item--expanded {
+  border-color: var(--color-border);
+}
+
+/* ============================================================
+   Dividers
+   ============================================================ */
+.divider {
+  border: none;
+}
+
+.divider--standard {
+  height: 1px;
+  background: var(--color-border-light);
+  border: none;
+}
+
+.divider--section {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+  margin: var(--space-6) 0;
+}
+
+/* ============================================================
+   Icon Scale
+   ============================================================ */
+.icon-scale-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3) 0;
+}
+
+.icon-scale-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.icon-scale-item svg {
+  color: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.icon-scale-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   Motion Demos
+   ============================================================ */
+.motion-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.motion-demo-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+}
+
+.motion-demo-card__title {
+  font-family: var(--font-kr-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.motion-demo-card__tokens {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.motion-demo-card__stage {
+  min-height: 80px;
+  background: var(--color-surface-warm);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-line {
+  height: 12px;
+  background: linear-gradient(90deg, var(--color-border-light) 25%, var(--color-surface-warm) 50%, var(--color-border-light) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,26,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+
+.modal-overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  max-width: 400px;
+  width: 90%;
+  transform: translateY(16px);
+  transition: transform 300ms ease-out;
+}
+
+.modal-overlay--visible .modal-box {
+  transform: translateY(0);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-kr-body);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+  pointer-events: auto;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--dismiss {
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 200ms ease-in;
+}
+
+/* ============================================================
+   Layout Grid
+   ============================================================ */
+.grid-12col {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.grid-12col__cell {
+  background: var(--color-primary-subtle);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-primary);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container-demo {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-3);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .container-demo {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
+
+.container-demo__label {
+  position: absolute;
+  top: -10px;
+  left: var(--space-3);
+  background: var(--color-accent-subtle);
+  padding: 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-accent-dark);
+}
+
+.responsive-grid-demo {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .responsive-grid-demo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid-demo {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.responsive-grid-demo__cell {
+  background: var(--color-primary-subtle);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .sidebar-nav {
+    display: none;
+  }
+  .main-content {
+    padding: var(--space-5) var(--space-3);
+  }
+  .hero-sample {
+    grid-template-columns: 1fr;
+    padding: var(--space-4) var(--space-3);
+  }
+  .hero-sample__visual {
+    height: 200px;
+  }
+  .hero-sample__headline {
+    font-size: 26px;
+  }
+  .type-row__meta {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .color-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .type-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  .type-row__label {
+    width: auto;
+  }
+  .type-display { font-size: 28px; }
+  .type-h1 { font-size: 24px; }
+  .type-h2 { font-size: 20px; }
+  .type-h3 { font-size: 18px; }
+  .type-h4 { font-size: 16px; }
+  .trust-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .product-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-row__label {
+    width: auto;
+    margin-bottom: var(--space-1);
+  }
+}
+
+/* ============================================================
+   NEW: Shared specs table
+   ============================================================ */
+.ds-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-kr-body);
+  font-size: 13px;
+}
+.ds-specs-table thead tr { border-bottom: 1px solid var(--color-border); }
+.ds-specs-table th { padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary); }
+.ds-specs-table td { padding: var(--space-2); color: var(--color-text-secondary); }
+.ds-specs-table tbody tr { border-bottom: 1px solid var(--color-border-light); }
+.ds-specs-table tbody tr:last-child { border-bottom: none; }
+.ds-specs-table .mono { font-family: var(--font-mono); font-size: 12px; }
+
+.sidebar-nav__divider {
+  height: 1px;
+  background: var(--color-border-light);
+  margin: var(--space-2) 0;
+}
+
+.demo-inline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-5);
+}
+.demo-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+}
+.demo-box__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   NEW: Modal Demo (§5.7)
+   ============================================================ */
+.modal-demo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+.modal-demo-overlay.is-open { opacity: 1; pointer-events: auto; }
+.modal-demo-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  max-width: 480px;
+  width: calc(100% - var(--space-4) * 2);
+  padding: var(--space-4);
+  position: relative;
+  transform: translateY(16px);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+.modal-demo-overlay.is-open .modal-demo-container { transform: translateY(0); }
+.modal-demo-close {
+  position: absolute; top: var(--space-2); right: var(--space-2);
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-lg);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.modal-demo-close:hover { background: var(--color-surface-warm); }
+.modal-demo-close svg { width: 20px; height: 20px; }
+.modal-demo-title {
+  font-family: var(--font-kr-headline); font-size: 20px; font-weight: 600;
+  line-height: 1.35; color: var(--color-text-primary);
+  margin-bottom: var(--space-2); padding-right: var(--space-5);
+}
+.modal-demo-body { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: var(--space-5); }
+.modal-demo-actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
+
+/* ============================================================
+   NEW: Toast Demo (§5.8)
+   ============================================================ */
+.toast-demo-container { position: relative; min-height: 200px; }
+.toast-demo-toast {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-xl);
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  max-width: 400px; margin-bottom: var(--space-2);
+  border-left: 4px solid var(--color-info);
+  animation: toastSlideIn var(--duration-normal) var(--ease-out);
+}
+.toast-demo-toast--success { border-left-color: var(--color-success); }
+.toast-demo-toast--error { border-left-color: var(--color-error); }
+.toast-demo-toast--info { border-left-color: var(--color-info); }
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-demo-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+.toast-demo-content { flex: 1; }
+.toast-demo-text { font-family: var(--font-kr-body); font-size: 14px; color: var(--color-text-primary); }
+.toast-demo-countdown { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+
+/* ============================================================
+   NEW: Tabs Demo (§5.9)
+   ============================================================ */
+.demo-tabs { border-bottom: 2px solid var(--color-border-light); display: flex; gap: 0; }
+.demo-tab {
+  font-family: var(--font-kr-body); font-size: 15px; font-weight: 500;
+  padding: 12px 16px; border: none; background: none;
+  color: var(--color-text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.demo-tab:hover { color: var(--color-text-primary); background: var(--color-surface-warm); }
+.demo-tab--active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.demo-tab-panel {
+  padding: var(--space-4) var(--space-3); font-size: 14px;
+  color: var(--color-text-secondary); line-height: 1.7;
+  animation: tabFadeIn var(--duration-fast) var(--ease-out);
+}
+@keyframes tabFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============================================================
+   NEW: Dropdown Demo (§5.10)
+   ============================================================ */
+.dropdown-demo { display: inline-block; position: relative; min-width: 240px; }
+.dropdown-trigger {
+  height: 48px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: 0 var(--space-3);
+  background: var(--color-surface);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; font-family: var(--font-kr-body); font-size: 15px;
+  color: var(--color-text-primary); width: 100%;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.dropdown-trigger svg { width: 18px; height: 18px; color: var(--color-text-muted); transition: transform var(--duration-fast) var(--ease-out); }
+.dropdown-trigger.is-open { border-color: var(--color-primary); }
+.dropdown-trigger.is-open svg { transform: rotate(180deg); }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--color-surface); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); z-index: 10;
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  overflow: hidden;
+}
+.dropdown-menu.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.dropdown-option {
+  height: 44px; padding: 0 var(--space-3);
+  display: flex; align-items: center;
+  font-family: var(--font-kr-body); font-size: 15px;
+  color: var(--color-text-secondary); cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.dropdown-option:hover { background: var(--color-surface-warm); color: var(--color-text-primary); }
+.dropdown-option--selected { background: var(--color-primary-subtle); color: var(--color-primary-dark); font-weight: 500; }
+
+/* ============================================================
+   NEW: Checkbox & Radio Demo (§5.11)
+   ============================================================ */
+.check-radio-group { display: flex; flex-direction: column; gap: var(--space-3); }
+.check-radio-label {
+  display: flex; align-items: center; gap: var(--space-2);
+  cursor: pointer; font-family: var(--font-kr-body); font-size: 15px;
+  color: var(--color-text-primary); min-height: 44px; position: relative;
+}
+.custom-checkbox, .custom-radio {
+  width: 20px; height: 20px; border: 2px solid var(--color-border);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.custom-checkbox { border-radius: var(--radius-sm); }
+.custom-radio { border-radius: var(--radius-full); }
+.check-radio-input { position: absolute; opacity: 0; width: 0; height: 0; }
+.check-radio-input:focus-visible + .custom-checkbox,
+.check-radio-input:focus-visible + .custom-radio {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 5px var(--color-focus-ring-soft);
+}
+.check-radio-input:checked + .custom-checkbox { background: var(--color-primary); border-color: var(--color-primary); }
+.check-radio-input:checked + .custom-radio { border-color: var(--color-primary); }
+.check-radio-input:checked + .custom-radio::after {
+  content: ''; width: 8px; height: 8px;
+  background: var(--color-primary); border-radius: var(--radius-full);
+}
+.check-radio-input:checked + .custom-checkbox svg { display: block; }
+.custom-checkbox svg { width: 12px; height: 12px; color: white; display: none; }
+.check-radio-label .required-mark { color: var(--color-error); font-size: 13px; margin-left: 2px; }
+
+/* ============================================================
+   NEW: Textarea Demo (§5.12)
+   ============================================================ */
+.demo-textarea {
+  width: 100%; min-height: 120px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-3); font-family: var(--font-kr-body); font-size: 15px;
+  color: var(--color-text-primary); background: var(--color-surface);
+  resize: vertical; outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.demo-textarea:focus { border-color: var(--color-primary); }
+.demo-textarea:focus-visible { box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 5px var(--color-focus-ring-soft); }
+.demo-textarea--error { border: 2px solid var(--color-error); }
+.demo-textarea--error:focus-visible { box-shadow: 0 0 0 3px rgba(193, 41, 46, 0.1); }
+.demo-charcount { text-align: right; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); margin-top: var(--space-1); }
+.demo-charcount--error { color: var(--color-error); }
+.demo-error-msg { font-size: 12px; color: var(--color-error); margin-top: var(--space-1); }
+
+/* ============================================================
+   NEW: Pagination Demo (§5.13)
+   ============================================================ */
+.demo-pagination { display: flex; align-items: center; gap: var(--space-1); }
+.demo-page-btn {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  border: none; background: transparent; color: var(--color-text-secondary);
+  font-family: var(--font-en-display); font-size: 14px; font-weight: 500;
+  border-radius: var(--radius-lg); cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.demo-page-btn:hover { background: var(--color-surface-warm); }
+.demo-page-btn--active { background: var(--color-primary); color: var(--color-text-on-primary); }
+.demo-page-btn--disabled { opacity: 0.3; cursor: not-allowed; }
+.demo-page-btn svg { width: 18px; height: 18px; }
+.demo-page-ellipsis { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: var(--font-en-display); font-size: 14px; color: var(--color-text-muted); }
+
+/* ============================================================
+   NEW: Quantity Selector Demo (§5.14)
+   ============================================================ */
+.demo-qty { display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.demo-qty-btn {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer; color: var(--color-text-primary);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.demo-qty-btn:hover:not(:disabled) { background: var(--color-surface-warm); }
+.demo-qty-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.demo-qty-btn svg { width: 18px; height: 18px; }
+.demo-qty-value {
+  width: 48px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en-display); font-size: 16px; font-weight: 500;
+  color: var(--color-text-primary); border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border);
+}
+
+/* ============================================================
+   NEW: Rating/Stars Demo (§5.15)
+   ============================================================ */
+.demo-stars { display: flex; align-items: center; gap: 2px; }
+.demo-star { position: relative; flex-shrink: 0; }
+.demo-star svg { fill: var(--color-border); color: var(--color-border); }
+.demo-star--filled svg { fill: var(--color-accent); color: var(--color-accent); }
+.demo-star--half { position: relative; overflow: hidden; }
+.demo-star--half::after { content: ''; position: absolute; top: 0; left: 50%; width: 50%; height: 100%; background: var(--color-border); }
+.demo-rating-number { font-family: var(--font-en-display); font-weight: 600; color: var(--color-text-primary); margin-left: var(--space-1); }
+
+/* ============================================================
+   NEW: Carousel/Gallery Demo (§5.16)
+   ============================================================ */
+.demo-carousel { max-width: 400px; }
+.demo-carousel-main {
+  width: 100%; aspect-ratio: 1/1; background: var(--color-surface-warm);
+  border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: 12px;
+  color: var(--color-text-muted); position: relative;
+}
+.demo-carousel-dots { position: absolute; bottom: var(--space-2); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.demo-carousel-dot {
+  width: 8px; height: 8px; border-radius: var(--radius-full);
+  background: var(--color-border); border: none; cursor: pointer; padding: 0;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.demo-carousel-dot--active { background: var(--color-primary); }
+.demo-carousel-thumbs { display: flex; gap: var(--space-2); }
+.demo-carousel-thumb {
+  width: 64px; height: 64px; background: var(--color-surface-warm);
+  border-radius: var(--radius-lg); border: 2px solid transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.demo-carousel-thumb--active { border-color: var(--color-primary); }
+
+/* ============================================================
+   NEW: Link Styles Demo (§14)
+   ============================================================ */
+.demo-link {
+  color: var(--color-primary); text-decoration: underline;
+  text-underline-offset: 2px; text-decoration-color: rgba(45, 106, 79, 0.4);
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.demo-link:hover { color: var(--color-primary-dark); text-decoration-color: var(--color-primary-dark); }
+.demo-link:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.demo-link--nav { color: var(--color-text-secondary); text-decoration: none; }
+.demo-link--nav:hover { color: var(--color-primary); text-decoration: underline; }
+
+/* ============================================================
+   NEW: Accessibility Demo (§15)
+   ============================================================ */
+.contrast-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border-light); }
+.contrast-row:last-child { border-bottom: none; }
+.contrast-swatch { width: 40px; height: 40px; border-radius: var(--radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+.contrast-info { flex: 1; }
+.contrast-label { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.contrast-ratio { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); }
+.contrast-badge { font-family: var(--font-kr-body); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-sm); }
+.contrast-badge--pass { background: var(--color-primary-subtle); color: var(--color-primary); }
+.contrast-badge--fail { background: #FDE8E8; color: var(--color-error); }
+.focus-ring-demo {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--space-2) var(--space-3); border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm); outline: 2px solid var(--color-primary); outline-offset: 2px;
+  font-family: var(--font-kr-body); font-size: 14px; color: var(--color-text-primary);
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<div class="page-layout">
+
+<!-- ============================================================
+     Sidebar Navigation
+     ============================================================ -->
+<nav class="sidebar-nav" id="sidebar">
+  <div class="sidebar-nav__brand">AiBrio</div>
+  <div class="sidebar-nav__sub">Design System v1.2</div>
+  <ul class="sidebar-nav__list">
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#colors">Color Palette</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#typography">Typography</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#spacing">Spacing</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#buttons">Buttons</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#cards">Cards</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#inputs">Form Inputs</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#badges">Tags &amp; Badges</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#breadcrumb">Breadcrumb</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#accordion">Accordion</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#dividers">Dividers</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#notices">Inline Notice</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#empty-state">Empty State</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#tooltip">Tooltip</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#stock">Stock Status</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#icons">Icons</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#motion">Motion</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#layout">Layout</a></li>
+    <li class="sidebar-nav__divider"></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#modal">Modal / Dialog</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#toast">Toast / Notification</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#tabs">Tabs</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#dropdown">Dropdown / Select</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#checkbox-radio">Checkbox &amp; Radio</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#textarea">Textarea</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#pagination">Pagination</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#quantity">Quantity Selector</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#rating">Rating / Stars</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#carousel">Carousel / Gallery</a></li>
+    <li class="sidebar-nav__divider"></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#trust">Trust Badges</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#hero">Sample Hero</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#product">Sample Product Card</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#links">Link Styles</a></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#accessibility">Accessibility</a></li>
+    <li class="sidebar-nav__divider"></li>
+    <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="#tokens">Token Reference</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     Main Content
+     ============================================================ -->
+<main class="main-content" id="main-content">
+
+<!-- Page Title -->
+<div style="margin-bottom: var(--space-7);">
+  <div style="font-family: var(--font-en-display); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-1);">AiBrio Design System</div>
+  <h1 style="font-family: var(--font-kr-headline); font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; color: var(--color-text-primary); margin-bottom: var(--space-2);">디자인 시스템 프리뷰</h1>
+  <p style="font-size: 16px; color: var(--color-text-secondary); max-width: 600px; line-height: 1.7;">영유아 바디매트리스 쇼핑몰을 위한 통합 디자인 시스템. Organic Warmth + Serif Authority.</p>
+</div>
+
+<!-- ============================================================
+     COLOR PALETTE
+     ============================================================ -->
+<section class="ds-section" id="colors">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Color Palette</h2>
+    <p class="ds-section__desc">Primary, Accent, Neutral, Text, Semantic — 모든 컬러 토큰</p>
+  </div>
+
+  <!-- Primary -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Primary — Sage Green</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-primary);">
+          <span class="color-swatch__hex">#2D6A4F</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Sage Green</div>
+          <div class="color-swatch__token">--color-primary</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-primary-light);">
+          <span class="color-swatch__hex">#40916C</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Sage Green Light</div>
+          <div class="color-swatch__token">--color-primary-light</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-primary-dark);">
+          <span class="color-swatch__hex">#1B4332</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Sage Green Dark</div>
+          <div class="color-swatch__token">--color-primary-dark</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-primary-subtle);">
+          <span class="color-swatch__hex">#E8F0EB</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Sage Green Ghost</div>
+          <div class="color-swatch__token">--color-primary-subtle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accent -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Accent — Warm Amber</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-accent);">
+          <span class="color-swatch__hex">#DDA15E</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warm Amber</div>
+          <div class="color-swatch__token">--color-accent</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-accent-light);">
+          <span class="color-swatch__hex">#E8BD85</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Amber Light</div>
+          <div class="color-swatch__token">--color-accent-light</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-accent-dark);">
+          <span class="color-swatch__hex">#BC8A5F</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Amber Dark</div>
+          <div class="color-swatch__token">--color-accent-dark</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-accent-subtle);">
+          <span class="color-swatch__hex">#FDF3E4</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Amber Ghost</div>
+          <div class="color-swatch__token">--color-accent-subtle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Neutral -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Neutral</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-bg);">
+          <span class="color-swatch__hex">#FDFCF8</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warm White (bg)</div>
+          <div class="color-swatch__token">--color-bg</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-surface); border-bottom: 1px solid var(--color-border-light);">
+          <span class="color-swatch__hex">#FFFFFF</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Pure White (surface)</div>
+          <div class="color-swatch__token">--color-surface</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-surface-warm);">
+          <span class="color-swatch__hex">#F0EDE5</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warm Gray</div>
+          <div class="color-swatch__token">--color-surface-warm</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-border);">
+          <span class="color-swatch__hex">#E2DED5</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warm Border</div>
+          <div class="color-swatch__token">--color-border</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Text Colors -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Text Colors</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: var(--color-text-primary);"><span class="color-swatch__hex" style="color:rgba(255,255,255,0.9)">#1A1A1A</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Near Black</div>
+          <div class="color-swatch__token">--color-text-primary</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: var(--color-text-secondary);"><span class="color-swatch__hex" style="color:rgba(255,255,255,0.9)">#4A4A4A</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Dark Gray</div>
+          <div class="color-swatch__token">--color-text-secondary</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: var(--color-text-muted);"><span class="color-swatch__hex" style="color:rgba(255,255,255,0.9)">#6B6B6B</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Medium Gray</div>
+          <div class="color-swatch__token">--color-text-muted</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview" style="background: var(--color-text-inverse); border: 1px solid var(--color-border-light);"><span class="color-swatch__hex" style="color:var(--color-text-muted)">#FFFFFF</span></div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">White</div>
+          <div class="color-swatch__token">--color-text-inverse</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semantic -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Semantic Colors</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-success);">
+          <span class="color-swatch__hex">#3C8F66</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Success</div>
+          <div class="color-swatch__token">--color-success</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-warning);">
+          <span class="color-swatch__hex">#8E5A20</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warning</div>
+          <div class="color-swatch__token">--color-warning</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-dark" style="background: var(--color-warning-bg);">
+          <span class="color-swatch__hex">#FDF3E4</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Warning Surface</div>
+          <div class="color-swatch__token">--color-warning-bg</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-error);">
+          <span class="color-swatch__hex">#C1292E</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Error</div>
+          <div class="color-swatch__token">--color-error</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch__preview color-swatch__preview--text-light" style="background: var(--color-info);">
+          <span class="color-swatch__hex">#3A7CA5</span>
+        </div>
+        <div class="color-swatch__info">
+          <div class="color-swatch__name">Info</div>
+          <div class="color-swatch__token">--color-info</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TYPOGRAPHY
+     ============================================================ -->
+<section class="ds-section" id="typography">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Typography</h2>
+    <p class="ds-section__desc">Type scale: Display through Caption. KR/EN 혼합 텍스트 포함.</p>
+  </div>
+
+  <!-- Font Specimens -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Font Families</h3>
+    <div class="font-specimens">
+      <div class="font-specimen">
+        <div class="font-specimen__role">KR Headline</div>
+        <div class="font-specimen__name">MaruBuri SemiBold</div>
+        <div class="font-specimen__sample font-specimen__sample--kr-headline">아이브리오</div>
+        <div class="font-specimen__fallback">Fallback: Noto Serif KR</div>
+      </div>
+      <div class="font-specimen">
+        <div class="font-specimen__role">KR Body</div>
+        <div class="font-specimen__name">Pretendard</div>
+        <div class="font-specimen__sample font-specimen__sample--kr-body">편안한 잠자리</div>
+        <div class="font-specimen__fallback">Fallback: Apple SD Gothic Neo</div>
+      </div>
+      <div class="font-specimen">
+        <div class="font-specimen__role">EN Display</div>
+        <div class="font-specimen__name">Cabinet Grotesk</div>
+        <div class="font-specimen__sample font-specimen__sample--en-display">AiBrio</div>
+        <div class="font-specimen__fallback">Fallback: Plus Jakarta Sans</div>
+      </div>
+      <div class="font-specimen">
+        <div class="font-specimen__role">EN Body</div>
+        <div class="font-specimen__name">Plus Jakarta Sans</div>
+        <div class="font-specimen__sample font-specimen__sample--en-body">Body Mattress</div>
+        <div class="font-specimen__fallback">Fallback: DM Sans</div>
+      </div>
+      <div class="font-specimen">
+        <div class="font-specimen__role">Mono</div>
+        <div class="font-specimen__name">JetBrains Mono</div>
+        <div class="font-specimen__sample font-specimen__sample--mono">₩189,000</div>
+        <div class="font-specimen__fallback">Fallback: Menlo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Type Scale -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Type Scale (Desktop)</h3>
+
+    <div class="type-row">
+      <div class="type-row__label">Display</div>
+      <div class="type-row__sample type-display">아기의 자세를 생각한 설계, 과학을 바탕으로</div>
+      <div class="type-row__meta">40px / 700 / MaruBuri<br>lh 1.3 / ls -0.02em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">H1</div>
+      <div class="type-row__sample type-h1">소아재활 전문의가 설계한 바디매트리스</div>
+      <div class="type-row__meta">36px / 600 / MaruBuri<br>lh 1.35 / ls -0.01em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">H2</div>
+      <div class="type-row__sample type-h2">왜 AiBrio인가</div>
+      <div class="type-row__meta">28px / 600 / MaruBuri<br>lh 1.4 / ls 0</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">H3</div>
+      <div class="type-row__sample type-h3">3중 구조 지지 시스템</div>
+      <div class="type-row__meta">22px / 600 / MaruBuri<br>lh 1.4 / ls 0</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">H4</div>
+      <div class="type-row__sample type-h4">제품 특징</div>
+      <div class="type-row__meta">18px / 600 / Pretendard<br>lh 1.5 / ls 0</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">Body</div>
+      <div class="type-row__sample type-body">AiBrio 바디매트리스는 소아재활 전문의의 임상 경험을 바탕으로 설계되었습니다. 영유아의 일상적인 수면과 사용 맥락을 고려해 안내와 구조를 정리합니다.</div>
+      <div class="type-row__meta">16px / 400 / Pretendard<br>lh 1.7 / ls 0.01em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">Body Bold</div>
+      <div class="type-row__sample type-body-bold">소아재활 전문의가 직접 설계한 유일한 영유아 매트리스입니다.</div>
+      <div class="type-row__meta">16px / 600 / Pretendard<br>lh 1.7 / ls 0.01em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">Small</div>
+      <div class="type-row__sample type-small">배송: 평균 2-3일 소요 / 교환: 구매 후 7일 이내 가능</div>
+      <div class="type-row__meta">14px / 400 / Pretendard<br>lh 1.6 / ls 0.02em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">Caption</div>
+      <div class="type-row__sample type-caption">* KC 안전인증 필 (인증번호 AB-2026-0012)</div>
+      <div class="type-row__meta">12px / 400 / Pretendard<br>lh 1.5 / ls 0.03em</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-row__label">Overline</div>
+      <div class="type-row__sample type-overline">Clinically Designed</div>
+      <div class="type-row__meta">11px / 600 / Cabinet Grotesk<br>lh 1.5 / ls 0.08em</div>
+    </div>
+  </div>
+
+  <!-- KR/EN Mixing -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">KR/EN Font Mixing</h3>
+    <p style="font-family: var(--font-kr-body); font-size: 16px; color: var(--color-text-secondary); margin-bottom: var(--space-3); line-height: 1.7;">
+      한글 본문 내에 <span style="font-family: var(--font-en-body); font-weight: 500;">English text</span>가 포함되면 자동으로 Plus Jakarta Sans으로 렌더링됩니다. AiBrio <span style="font-family: var(--font-en-display); font-weight: 600;">Body Mattress</span> 제품명은 Cabinet Grotesk로 표시됩니다.
+    </p>
+    <p style="font-family: var(--font-kr-headline); font-size: 28px; font-weight: 600; color: var(--color-text-primary); line-height: 1.4;">
+      <span style="font-family: var(--font-en-display); font-weight: 700; letter-spacing: -0.02em;">AiBrio</span>가 만드는<br>올바른 자세의 시작
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPACING
+     ============================================================ -->
+<section class="ds-section" id="spacing">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Spacing</h2>
+    <p class="ds-section__desc">8px 기반 간격 시스템. 4px는 optical adjustment 용도.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Spacing Scale</h3>
+
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-0</div>
+      <div class="spacing-row__value">0</div>
+      <div class="spacing-row__bar" style="width: 0;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-1</div>
+      <div class="spacing-row__value">4px</div>
+      <div class="spacing-row__bar" style="width: 4px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-2</div>
+      <div class="spacing-row__value">8px</div>
+      <div class="spacing-row__bar" style="width: 8px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-3</div>
+      <div class="spacing-row__value">16px</div>
+      <div class="spacing-row__bar" style="width: 16px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-4</div>
+      <div class="spacing-row__value">24px</div>
+      <div class="spacing-row__bar" style="width: 24px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-5</div>
+      <div class="spacing-row__value">32px</div>
+      <div class="spacing-row__bar" style="width: 32px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-6</div>
+      <div class="spacing-row__value">48px</div>
+      <div class="spacing-row__bar" style="width: 48px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-7</div>
+      <div class="spacing-row__value">64px</div>
+      <div class="spacing-row__bar" style="width: 64px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-8</div>
+      <div class="spacing-row__value">80px</div>
+      <div class="spacing-row__bar" style="width: 80px;"></div>
+    </div>
+    <div class="spacing-row">
+      <div class="spacing-row__label">--space-9</div>
+      <div class="spacing-row__value">96px</div>
+      <div class="spacing-row__bar" style="width: 96px;"></div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Visual Scale (proportional)</h3>
+    <div style="position: relative; height: 200px; display: flex; align-items: flex-end; gap: 4px; padding: 0 var(--space-2);">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 4px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">4</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 8px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">8</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 16px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">16</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 24px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">24</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 32px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">32</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 48px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">48</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 64px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">64</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 80px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">80</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div style="width: 40px; background: var(--color-primary); border-radius: 4px 4px 0 0; height: 96px;"></div>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">96</span>
+      </div>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">All values in px — base unit: 8px</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUTTONS
+     ============================================================ -->
+<section class="ds-section" id="buttons">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Buttons</h2>
+    <p class="ds-section__desc">Primary, Secondary, Accent, Ghost, Disabled — 모든 변형과 사이즈.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Large (48px)</h3>
+    <div class="btn-row">
+      <button class="btn btn--primary btn--lg">구매하기</button>
+      <button class="btn btn--secondary btn--lg">더 알아보기</button>
+      <button class="btn btn--accent btn--lg">지금 주문</button>
+      <button class="btn btn--ghost btn--lg">건너뛰기</button>
+      <button class="btn btn--disabled btn--lg" disabled>품절</button>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Medium (40px)</h3>
+    <div class="btn-row">
+      <button class="btn btn--primary btn--md">구매하기</button>
+      <button class="btn btn--secondary btn--md">더 알아보기</button>
+      <button class="btn btn--accent btn--md">지금 주문</button>
+      <button class="btn btn--ghost btn--md">건너뛰기</button>
+      <button class="btn btn--disabled btn--md" disabled>품절</button>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Small (32px)</h3>
+    <div class="btn-row">
+      <button class="btn btn--primary btn--sm">구매하기</button>
+      <button class="btn btn--secondary btn--sm">더 알아보기</button>
+      <button class="btn btn--accent btn--sm">지금 주문</button>
+      <button class="btn btn--ghost btn--sm">건너뛰기</button>
+      <button class="btn btn--disabled btn--sm" disabled>품절</button>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Icon-only (44×44px touch target, 24px visual)</h3>
+    <div class="btn-row" style="gap: var(--space-4);">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);">
+        <button class="btn btn--primary btn--icon" aria-label="장바구니"><i data-lucide="shopping-cart"></i></button>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">Primary</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);">
+        <button class="btn btn--secondary btn--icon" aria-label="찜하기"><i data-lucide="heart"></i></button>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">Secondary</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);">
+        <button class="btn btn--ghost btn--icon" aria-label="검색"><i data-lucide="search"></i></button>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">Ghost</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);">
+        <button class="btn btn--accent btn--icon" aria-label="공유"><i data-lucide="share-2"></i></button>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted);">Accent</span>
+      </div>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">44×44px touch target / 24px icon centered (10px padding) / border-radius: var(--radius-lg) = 8px</div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Button Specs</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-kr-body); font-size: 13px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Variant</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Background</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Text</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Radius</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Primary</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">#2D6A4F</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">#FFFFFF</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">8px</span></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Secondary</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">transparent</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">#2D6A4F</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">8px</span></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Accent/CTA</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent-dark);">#BC8A5F</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">#1A1A1A</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">8px</span></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Ghost</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">transparent</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary);">#4A4A4A</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">8px</span></td>
+          </tr>
+          <tr>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Disabled</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">#E2DED5</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">#6B6B6B</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">8px</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CARDS
+     ============================================================ -->
+<section class="ds-section" id="cards">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Cards</h2>
+    <p class="ds-section__desc">Default, Elevated, Hover — 그림자 상태별 카드.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card__image">Image Area</div>
+      <div class="card__title">기본 카드</div>
+      <div class="card__body">border만, 그림자 없음. 기본 상태.</div>
+      <div class="card__label">shadow: none</div>
+    </div>
+    <div class="card card--elevated">
+      <div class="card__image">Image Area</div>
+      <div class="card__title">Elevated 카드</div>
+      <div class="card__body">shadow-sm 적용. 기본 강조 상태.</div>
+      <div class="card__label">shadow: 0 2px 8px rgba(0,0,0,0.06)</div>
+    </div>
+    <div class="card card--hover">
+      <div class="card__image">Image Area</div>
+      <div class="card__title">Hover 카드</div>
+      <div class="card__body">hover 시 shadow-lg. 200ms ease 전환.</div>
+      <div class="card__label">shadow: 0 4px 16px rgba(0,0,0,0.1)</div>
+    </div>
+  </div>
+
+  <!-- Shadow Scale -->
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Shadow Scale</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4);">
+      <div style="background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-4); box-shadow: var(--shadow-sm);">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-bottom: var(--space-1);">--shadow-sm</div>
+        <div style="font-family: var(--font-kr-body); font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: var(--space-1);">Subtle</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted);">0 1px 3px rgba(0,0,0,0.04)</div>
+      </div>
+      <div style="background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-4); box-shadow: var(--shadow-md);">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-bottom: var(--space-1);">--shadow-md</div>
+        <div style="font-family: var(--font-kr-body); font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: var(--space-1);">Elevated</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted);">0 2px 8px rgba(0,0,0,0.06)</div>
+      </div>
+      <div style="background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-4); box-shadow: var(--shadow-lg);">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-bottom: var(--space-1);">--shadow-lg</div>
+        <div style="font-family: var(--font-kr-body); font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: var(--space-1);">Prominent</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted);">0 4px 16px rgba(0,0,0,0.1)</div>
+      </div>
+      <div style="background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-4); box-shadow: var(--shadow-xl);">
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-bottom: var(--space-1);">--shadow-xl</div>
+        <div style="font-family: var(--font-kr-body); font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: var(--space-1);">Dramatic</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted);">0 8px 32px rgba(0,0,0,0.12)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FORM INPUTS
+     ============================================================ -->
+<section class="ds-section" id="inputs">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Form Inputs</h2>
+    <p class="ds-section__desc">Default, Focus, Error — 입력 필드 상태.</p>
+  </div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label class="input-group__label">수령인 이름</label>
+      <input class="input" type="text" placeholder="이름을 입력해주세요">
+      <span class="input-group__hint">기본 상태</span>
+    </div>
+    <div class="input-group">
+      <label class="input-group__label">연락처</label>
+      <input class="input" type="text" placeholder="010-0000-0000" value="010-1234-5678" style="border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 5px var(--color-focus-ring-soft);">
+      <span class="input-group__hint" style="color: var(--color-primary);">Focus 상태 — primary border + ring</span>
+    </div>
+    <div class="input-group">
+      <label class="input-group__label">배송 주소</label>
+      <input class="input input--error" type="text" placeholder="주소를 입력해주세요" value="">
+      <span class="input-group__error">배송 주소를 입력해주세요</span>
+    </div>
+    <div class="input-group">
+      <label class="input-group__label">Disabled</label>
+      <input class="input" type="text" placeholder="선택 불가" disabled style="background: var(--color-surface-warm); color: var(--color-text-muted); cursor: not-allowed;">
+      <span class="input-group__hint">비활성화 상태</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TAGS & BADGES
+     ============================================================ -->
+<section class="ds-section" id="badges">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Tags &amp; Badges</h2>
+    <p class="ds-section__desc">태그, 배지, 상태 표시.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Tag Variants</h3>
+    <div class="badge-row">
+      <span class="badge badge--primary">KC 인증</span>
+        <span class="badge badge--accent">연구·특허</span>
+      <span class="badge badge--active">판매중</span>
+      <span class="badge badge--pending">일시품절</span>
+      <span class="badge badge--trust">소아재활 전문의</span>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Usage Context</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3);">
+      <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+        <span class="badge badge--active">KC 인증</span>
+        <span style="font-size: 14px; color: var(--color-text-secondary);">active 상태 — primary bg + white text</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+        <span class="badge badge--pending">KC 인증</span>
+        <span style="font-size: 14px; color: var(--color-text-secondary);">pending 상태 — border bg + muted text</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+        <span class="badge badge--primary">소아재활 전문의</span>
+        <span style="font-size: 14px; color: var(--color-text-secondary);">primary subtle bg — 전문의 배경</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <span class="badge badge--accent">특허·연구</span>
+        <span style="font-size: 14px; color: var(--color-text-secondary);">warning bg + warning text — 가독성 확보된 연구/특허 라벨</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BREADCRUMB
+     ============================================================ -->
+<section class="ds-section" id="breadcrumb">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Breadcrumb</h2>
+    <p class="ds-section__desc">카테고리 → 상품 상세 구조용 보조 네비게이션.</p>
+  </div>
+
+  <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3);">
+    <nav class="breadcrumb-demo" aria-label="Breadcrumb">
+      <a href="#" class="breadcrumb-demo__link" onclick="return false">홈</a>
+      <span>/</span>
+      <a href="#" class="breadcrumb-demo__link" onclick="return false">제품</a>
+      <span>/</span>
+      <a href="#" class="breadcrumb-demo__link" onclick="return false">아이브레인 바디매트리스</a>
+      <span>/</span>
+      <span class="breadcrumb-demo__current">클래식</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST BADGES
+     ============================================================ -->
+<section class="ds-section" id="trust">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Trust Badges</h2>
+    <p class="ds-section__desc">소아재활 전문의, 연구·특허, 돌봄 환경, KC 인증 — 4개 핵심 신뢰 지표.</p>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-item">
+      <div class="trust-item__icon trust-item__icon--primary">
+        <i data-lucide="stethoscope" style="width:22px; height:22px;"></i>
+      </div>
+      <div>
+        <div class="trust-item__text">소아재활 전문의</div>
+        <div class="trust-item__sub">임상 경험 기반 설계</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon trust-item__icon--accent">
+        <i data-lucide="award" style="width:22px; height:22px;"></i>
+      </div>
+      <div>
+        <div class="trust-item__text">연구·특허 기반</div>
+        <div class="trust-item__sub">공개 가능한 범위의 연구·특허 정보</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon trust-item__icon--primary">
+        <i data-lucide="home" style="width:22px; height:22px;"></i>
+      </div>
+      <div>
+        <div class="trust-item__text">돌봄 환경 설계</div>
+        <div class="trust-item__sub">안전한 실내 환경</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon trust-item__icon--primary">
+        <i data-lucide="shield-check" style="width:22px; height:22px;"></i>
+      </div>
+      <div>
+        <div class="trust-item__text">KC 안전 인증</div>
+        <div class="trust-item__sub">인증 상태에 따라 안내</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACCORDION
+     ============================================================ -->
+<section class="ds-section" id="accordion">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Accordion</h2>
+    <p class="ds-section__desc">Default, Hover, Expanded — 3가지 상태. Chevron 90° 회전.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demo</h3>
+    <div class="accordion" id="accordion-demo" style="max-width: 600px;">
+      <div class="accordion__item">
+        <button class="accordion__trigger" type="button" aria-expanded="false">
+          <span>AiBrio 매트리스의 차별점은 무엇인가요?</span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="accordion__body">
+          <div class="accordion__body-inner">소아재활 전문의의 임상 경험을 바탕으로 설계된 유일한 영유아 바디매트리스입니다. 3중 구조 지지 시스템으로 아기의 올바른 자세를 자연스럽게 유도합니다.</div>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__trigger" type="button" aria-expanded="false">
+          <span>KC 안전 인증은 어떻게 확인하나요?</span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="accordion__body">
+          <div class="accordion__body-inner">모든 AiBrio 제품은 KC 안전 인증을 획득했습니다. 제품 패키지 및 상세페이지에서 인증번호를 확인할 수 있습니다.</div>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__trigger" type="button" aria-expanded="false">
+          <span>배송 및 교환 정책은 어떻게 되나요?</span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="accordion__body">
+          <div class="accordion__body-inner">평균 2-3일 내 배송됩니다. 구매 후 7일 이내 미사용 제품에 한하여 교환이 가능합니다. 자세한 내용은 고객센터로 문의해주세요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">States Reference</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-kr-body); font-size: 13px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">State</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Background</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Border</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Chevron</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Default</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">transparent</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">1px solid --color-border-light</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">0° (right →)</span></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Hover</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">--color-surface-warm</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">1px solid --color-border</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">0°</span></td>
+          </tr>
+          <tr>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Expanded</td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">--color-surface</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">1px solid --color-border</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted);">90° (down ↓) — 200ms ease-out</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DIVIDERS
+     ============================================================ -->
+<section class="ds-section" id="dividers">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Dividers</h2>
+    <p class="ds-section__desc">Standard와 Section — 2가지 구분선.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Divider Types</h3>
+    <div style="max-width: 600px;">
+      <div style="margin-bottom: var(--space-5);">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Standard — 1px solid var(--color-border-light)</div>
+        <hr class="divider divider--standard">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">Inline element 구분, list item 사이</div>
+      </div>
+      <div style="margin-bottom: var(--space-5);">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Section — 1px solid var(--color-border) + var(--space-6) = 48px margin</div>
+        <hr class="divider divider--section">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">Distinct section 구분, 주요 콘텐츠 전환</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INLINE NOTICE
+     ============================================================ -->
+<section class="ds-section" id="notices">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Inline Notice</h2>
+    <p class="ds-section__desc">배송 지연, 운영 공지, 인증 상태 안내용 시스템 메시지.</p>
+  </div>
+
+  <div class="demo-inline-grid">
+    <div class="notice-demo notice-demo--info">
+      <i data-lucide="info" class="notice-demo__icon"></i>
+      <div>
+        <div class="notice-demo__title">배송 안내</div>
+        <div class="notice-demo__body">연휴 기간에는 평균 배송일이 1~2일 더 소요될 수 있습니다.</div>
+      </div>
+    </div>
+    <div class="notice-demo notice-demo--warning">
+      <i data-lucide="alert-triangle" class="notice-demo__icon"></i>
+      <div>
+        <div class="notice-demo__title">인증 상태 안내</div>
+        <div class="notice-demo__body">공개 가능한 범위의 인증 상태만 노출하며, 상세 문구는 운영 확정 후 반영합니다.</div>
+      </div>
+    </div>
+    <div class="notice-demo notice-demo--error">
+      <i data-lucide="circle-alert" class="notice-demo__icon"></i>
+      <div>
+        <div class="notice-demo__title">결제 오류</div>
+        <div class="notice-demo__body">일시적인 결제 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EMPTY STATE
+     ============================================================ -->
+<section class="ds-section" id="empty-state">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Empty State</h2>
+    <p class="ds-section__desc">빈 장바구니, 검색 결과 없음, 후기 없음 등에 사용하는 비어있는 상태 패턴.</p>
+  </div>
+
+  <div class="empty-state-demo">
+    <div class="empty-state-demo__icon">
+      <i data-lucide="shopping-cart" style="width:24px; height:24px;"></i>
+    </div>
+    <div class="empty-state-demo__title">장바구니가 비어 있습니다</div>
+    <div class="empty-state-demo__body">담아둔 상품이 없습니다. 대표 상품부터 둘러보고 다시 담아보세요.</div>
+    <button class="btn btn--secondary btn--md" type="button">대표 상품 보기</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOOLTIP
+     ============================================================ -->
+<section class="ds-section" id="tooltip">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Tooltip</h2>
+    <p class="ds-section__desc">폼 보조 설명, 용어 정의, 짧은 주석에 쓰는 도움말 패턴.</p>
+  </div>
+
+  <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-4);">
+    <div class="tooltip-anchor">
+      <span>KC 인증 상태</span>
+      <button type="button" class="tooltip-anchor__trigger" aria-label="도움말">?</button>
+      <div class="tooltip-anchor__bubble">상태와 문구는 운영 확정값만 노출합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STOCK STATUS
+     ============================================================ -->
+<section class="ds-section" id="stock">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Stock Status</h2>
+    <p class="ds-section__desc">일반 badge와 구분되는 재고 상태 전용 패턴.</p>
+  </div>
+
+  <div class="stock-pill-row">
+    <span class="stock-pill stock-pill--ok">재고 있음</span>
+    <span class="stock-pill stock-pill--low">재고 3개 남음</span>
+    <span class="stock-pill stock-pill--out">일시품절</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ICONS
+     ============================================================ -->
+<section class="ds-section" id="icons">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Icons</h2>
+    <p class="ds-section__desc">Lucide Icons — 16px, 20px, 24px, 32px 사이즈 스케일.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Icon Size Scale</h3>
+    <div class="icon-scale-row">
+      <div class="icon-scale-item">
+        <i data-lucide="shield-check" style="width:16px; height:16px; stroke-width:1.5;"></i>
+        <span class="icon-scale-label">16px</span>
+      </div>
+      <div class="icon-scale-item">
+        <i data-lucide="shield-check" style="width:20px; height:20px; stroke-width:1.5;"></i>
+        <span class="icon-scale-label">20px</span>
+      </div>
+      <div class="icon-scale-item">
+        <i data-lucide="shield-check" style="width:24px; height:24px; stroke-width:1.5;"></i>
+        <span class="icon-scale-label">24px</span>
+      </div>
+      <div class="icon-scale-item">
+        <i data-lucide="shield-check" style="width:32px; height:32px; stroke-width:1.5;"></i>
+        <span class="icon-scale-label">32px</span>
+      </div>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">Default stroke-width: 1.5px / Color: inherit from parent</div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Trust Strip Icons (§6.2)</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <i data-lucide="stethoscope" style="width:24px; height:24px; color: var(--color-primary); stroke-width:1.5;"></i>
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary);">stethoscope</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <i data-lucide="award" style="width:24px; height:24px; color: var(--color-warning); stroke-width:1.5;"></i>
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary);">award</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <i data-lucide="home" style="width:24px; height:24px; color: var(--color-primary); stroke-width:1.5;"></i>
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary);">home</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <i data-lucide="shield-check" style="width:24px; height:24px; color: var(--color-primary); stroke-width:1.5;"></i>
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary);">shield-check</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MOTION
+     ============================================================ -->
+<section class="ds-section" id="motion">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Motion</h2>
+    <p class="ds-section__desc">의미 있는 모션만. 빠르고 미세하게. 200ms 기본, 300ms 전환.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Duration &amp; Easing Tokens</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-kr-body); font-size: 13px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Token</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Value</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--duration-instant</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">100ms</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Press, active states</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--duration-fast</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">200ms</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Hover, focus, small transitions</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--duration-normal</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">300ms</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Accordion, dropdown, modal enter</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--duration-slow</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">400ms</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Page transitions, major layout shifts</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--ease-out</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 11px;">cubic-bezier(0.25, 0.46, 0.45, 0.94)</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Entrance, expand</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--ease-in</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 11px;">cubic-bezier(0.55, 0.085, 0.68, 0.53)</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Exit, collapse</td>
+          </tr>
+          <tr>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">--ease-in-out</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 11px;">cubic-bezier(0.42, 0, 0.58, 1)</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Toggle, transform</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demos</h3>
+    <div class="motion-demo-grid">
+      <div class="motion-demo-card">
+        <div class="motion-demo-card__title">Button Hover</div>
+        <div class="motion-demo-card__tokens">200ms ease-out / background-color shift</div>
+        <div class="motion-demo-card__stage">
+          <button class="btn btn--primary btn--md" style="pointer-events: auto;">Hover me</button>
+        </div>
+      </div>
+
+      <div class="motion-demo-card">
+        <div class="motion-demo-card__title">Modal Open/Close</div>
+        <div class="motion-demo-card__tokens">Open: 300ms ease-out / Close: 200ms ease-in</div>
+        <div class="motion-demo-card__stage">
+          <button class="btn btn--secondary btn--md" id="btn-show-modal" type="button">Show Modal</button>
+        </div>
+      </div>
+
+      <div class="motion-demo-card">
+        <div class="motion-demo-card__title">Toast Appear/Dismiss</div>
+        <div class="motion-demo-card__tokens">Appear: 300ms ease-out / Dismiss: 200ms ease-in</div>
+        <div class="motion-demo-card__stage">
+          <button class="btn btn--accent btn--md" id="btn-show-toast" type="button">Show Toast</button>
+        </div>
+      </div>
+
+      <div class="motion-demo-card">
+        <div class="motion-demo-card__title">Skeleton Shimmer</div>
+        <div class="motion-demo-card__tokens">1.5s linear loop</div>
+        <div class="motion-demo-card__stage" style="flex-direction: column; gap: 8px; padding: var(--space-3);">
+          <div class="skeleton-line" style="width: 60%; height: 14px;"></div>
+          <div class="skeleton-line" style="width: 100%; height: 10px;"></div>
+          <div class="skeleton-line" style="width: 80%; height: 10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYOUT
+     ============================================================ -->
+<section class="ds-section" id="layout">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Layout</h2>
+    <p class="ds-section__desc">12-column grid, container, breakpoints, responsive behavior.</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">12-Column Grid</h3>
+    <div class="grid-12col" style="max-width: 600px;">
+      <div class="grid-12col__cell">1</div>
+      <div class="grid-12col__cell">2</div>
+      <div class="grid-12col__cell">3</div>
+      <div class="grid-12col__cell">4</div>
+      <div class="grid-12col__cell">5</div>
+      <div class="grid-12col__cell">6</div>
+      <div class="grid-12col__cell">7</div>
+      <div class="grid-12col__cell">8</div>
+      <div class="grid-12col__cell">9</div>
+      <div class="grid-12col__cell">10</div>
+      <div class="grid-12col__cell">11</div>
+      <div class="grid-12col__cell">12</div>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">24px gutter / Desktop (1024px+) only — mobile/tablet는 single/two column</div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Container (max-width: 1200px)</h3>
+    <div class="container-demo">
+      <div class="container-demo__label">max-width: --container-max = 1200px</div>
+      <div style="background: var(--color-primary-subtle); border-radius: var(--radius-sm); padding: var(--space-2); text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">
+        Content area — padding: 16px mobile / 24px desktop
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Breakpoints</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-kr-body); font-size: 13px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Name</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Value</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Target</th>
+            <th style="padding: var(--space-2); text-align: left; font-weight: 600; color: var(--color-text-primary);">Grid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">mobile</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">375px</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">iPhone SE ~ standard</td>
+            <td style="padding: var(--space-2); color: var(--color-text-muted);">1 col</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">mobile_l</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">428px</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">iPhone Pro Max</td>
+            <td style="padding: var(--space-2); color: var(--color-text-muted);">1 col</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">tablet</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">768px</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">iPad portrait</td>
+            <td style="padding: var(--space-2); color: var(--color-text-muted);">2 col</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-light);">
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">desktop</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">1024px</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Desktop baseline</td>
+            <td style="padding: var(--space-2); color: var(--color-text-muted);">12 col</td>
+          </tr>
+          <tr>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--color-primary);">desktop_l</span></td>
+            <td style="padding: var(--space-2);"><span style="font-family: var(--font-mono); font-size: 12px;">1440px</span></td>
+            <td style="padding: var(--space-2); color: var(--color-text-secondary);">Large desktop</td>
+            <td style="padding: var(--space-2); color: var(--color-text-muted);">12 col + max-width</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Responsive Grid Demo</h3>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Resize viewport: 1 col → 2 col → 4 col</div>
+    <div class="responsive-grid-demo">
+      <div class="responsive-grid-demo__cell">1</div>
+      <div class="responsive-grid-demo__cell">2</div>
+      <div class="responsive-grid-demo__cell">3</div>
+      <div class="responsive-grid-demo__cell">4</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MODAL / DIALOG (§5.7)
+     ============================================================ -->
+<section class="ds-section" id="modal">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Modal / Dialog</h2>
+    <p class="ds-section__desc">오버레이, 타이틀, CTA 버튼, 닫기 버튼. §5.7</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demo</h3>
+    <button class="btn btn--primary btn--md" id="btn-open-modal-demo" type="button">모달 열기</button>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Specs</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table class="ds-specs-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Overlay</td><td><span class="mono">rgba(0,0,0,0.5), z-index: --z-modal (2000)</span></td></tr>
+          <tr><td>Container bg</td><td><span class="mono">--color-surface</span></td></tr>
+          <tr><td>Container radius</td><td><span class="mono">--radius-xl (12px)</span></td></tr>
+          <tr><td>Max-width</td><td><span class="mono">480px mobile / 560px desktop</span></td></tr>
+          <tr><td>Padding</td><td><span class="mono">--space-4 (24px)</span></td></tr>
+          <tr><td>Close button</td><td><span class="mono">44×44px, top-right, --color-text-muted</span></td></tr>
+          <tr><td>Animation open</td><td><span class="mono">300ms ease-out, opacity 0→1, translateY 16px→0</span></td></tr>
+          <tr><td>Animation close</td><td><span class="mono">200ms ease-in, opacity 1→0, translateY 0→8px</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOAST / NOTIFICATION (§5.8)
+     ============================================================ -->
+<section class="ds-section" id="toast">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Toast / Notification</h2>
+    <p class="ds-section__desc">Success, Error, Info — 3가지 타입. 자동 사라짐. §5.8</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demo</h3>
+    <button class="btn btn--primary btn--md" id="btn-toast-demo" type="button">토스트 표시</button>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Toast Types (static)</h3>
+    <div class="toast-demo-container">
+      <div class="toast-demo-toast toast-demo-toast--success">
+        <svg class="toast-demo-icon" style="color: var(--color-success);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div class="toast-demo-content">
+          <div class="toast-demo-text">장바구니에 추가되었습니다</div>
+          <div class="toast-demo-countdown">5초 후 자동 닫힘</div>
+        </div>
+      </div>
+      <div class="toast-demo-toast toast-demo-toast--error">
+        <svg class="toast-demo-icon" style="color: var(--color-error);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="toast-demo-content">
+          <div class="toast-demo-text">결제에 실패했습니다. 다시 시도해주세요.</div>
+          <div class="toast-demo-countdown">수동 닫기 (자동 닫힘 없음)</div>
+        </div>
+      </div>
+      <div class="toast-demo-toast toast-demo-toast--info">
+        <svg class="toast-demo-icon" style="color: var(--color-info);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="toast-demo-content">
+          <div class="toast-demo-text">무료 배송 안내: 5만원 이상 구매 시 무료배송</div>
+          <div class="toast-demo-countdown">5초 후 자동 닫힘</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Specs</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table class="ds-specs-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Position</td><td><span class="mono">Top-center, below header</span></td></tr>
+          <tr><td>Max-width</td><td><span class="mono">400px desktop / calc(100% - 32px) mobile</span></td></tr>
+          <tr><td>Padding</td><td><span class="mono">16px vertical, 24px horizontal</span></td></tr>
+          <tr><td>Radius</td><td><span class="mono">--radius-lg (8px)</span></td></tr>
+          <tr><td>Shadow</td><td><span class="mono">--shadow-xl</span></td></tr>
+          <tr><td>Border-left</td><td><span class="mono">4px solid (success/error/info color)</span></td></tr>
+          <tr><td>Auto-dismiss</td><td><span class="mono">5s (success/info), manual (error)</span></td></tr>
+          <tr><td>Stacking</td><td><span class="mono">Max 3 visible, newest on top</span></td></tr>
+          <tr><td>z-index</td><td><span class="mono">--z-toast (2100)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TABS (§5.9)
+     ============================================================ -->
+<section class="ds-section" id="tabs">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Tabs</h2>
+    <p class="ds-section__desc">PDP 상품정보, 리뷰, Q&A 탭. Active tab bottom border. §5.9</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demo</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); overflow: hidden; max-width: 600px;">
+      <div class="demo-tabs" role="tablist" id="demo-tabs">
+        <button class="demo-tab demo-tab--active" role="tab" aria-selected="true" data-tab="0">상품정보</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-tab="1">리뷰 (24)</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-tab="2">Q&amp;A</button>
+      </div>
+      <div class="demo-tab-panel" id="demo-tab-panel-0" role="tabpanel">
+        <strong>AiBrio 바디매트리스 Classic</strong><br>
+        소아재활 전문의의 임상 경험을 바탕으로 설계된 영유아 바디매트리스. 3중 구조 지지 시스템으로 아기의 올바른 자세를 자연스럽게 유도합니다. KC 안전 인증 획득 제품입니다.
+      </div>
+      <div class="demo-tab-panel" id="demo-tab-panel-1" role="tabpanel" style="display: none;">
+        <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#DDA15E" stroke="#DDA15E" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span style="font-family: var(--font-en-display); font-weight: 600;">4.8</span>
+          <span style="font-size: 13px; color: var(--color-text-muted);">/ 5 (24개 리뷰)</span>
+        </div>
+        <p>24개의 리뷰가 있습니다. 탭 콘텐츠 영역에 리뷰 목록이 표시됩니다.</p>
+      </div>
+      <div class="demo-tab-panel" id="demo-tab-panel-2" role="tabpanel" style="display: none;">
+        <p>고객 문의 목록이 표시됩니다. Mobile variant: scrollable if &gt;4 tabs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DROPDOWN / SELECT (§5.10)
+     ============================================================ -->
+<section class="ds-section" id="dropdown">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Dropdown / Select</h2>
+    <p class="ds-section__desc">상품 옵션 선택. Chevron 회전 애니메이션. §5.10</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Interactive Demo</h3>
+    <div style="display: flex; gap: var(--space-5); flex-wrap: wrap;">
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Closed</div>
+        <div class="dropdown-demo" id="dropdown-closed">
+          <div class="dropdown-trigger">
+            <span>사이즈를 선택하세요</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Open</div>
+        <div class="dropdown-demo" id="dropdown-open">
+          <div class="dropdown-trigger is-open">
+            <span>Standard</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="dropdown-menu is-open">
+            <div class="dropdown-option">Mini (70×130cm)</div>
+            <div class="dropdown-option dropdown-option--selected">Standard (90×150cm)</div>
+            <div class="dropdown-option">Large (120×180cm)</div>
+            <div class="dropdown-option">XL (140×200cm)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CHECKBOX & RADIO (§5.11)
+     ============================================================ -->
+<section class="ds-section" id="checkbox-radio">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Checkbox &amp; Radio</h2>
+    <p class="ds-section__desc">20×20px, focus ring, (필수) 마커. §5.11</p>
+  </div>
+
+  <div class="demo-inline-grid">
+    <div class="demo-box">
+      <div class="demo-box__title">Checkboxes</div>
+      <div class="check-radio-group">
+        <label class="check-radio-label">
+          <input type="checkbox" class="check-radio-input" checked>
+          <span class="custom-checkbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>배송지 정보 수집 동의<span class="required-mark">(필수)</span></span>
+        </label>
+        <label class="check-radio-label">
+          <input type="checkbox" class="check-radio-input">
+          <span class="custom-checkbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>마케팅 정보 수신 동의</span>
+        </label>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-box__title">Radio Buttons</div>
+      <div class="check-radio-group">
+        <label class="check-radio-label">
+          <input type="radio" name="demo-radio" class="check-radio-input" checked>
+          <span class="custom-radio"></span>
+          <span>신용카드<span class="required-mark">(필수)</span></span>
+        </label>
+        <label class="check-radio-label">
+          <input type="radio" name="demo-radio" class="check-radio-input">
+          <span class="custom-radio"></span>
+          <span>무통장입금</span>
+        </label>
+        <label class="check-radio-label">
+          <input type="radio" name="demo-radio" class="check-radio-input">
+          <span class="custom-radio"></span>
+          <span>카카오페이</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEXTAREA (§5.12)
+     ============================================================ -->
+<section class="ds-section" id="textarea">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Textarea</h2>
+    <p class="ds-section__desc">Default, Focus, Error 상태. 글자 수 표시. §5.12</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5);">
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Default</div>
+      <textarea class="demo-textarea" placeholder="리뷰를 작성해주세요..."></textarea>
+      <div class="demo-charcount">0/500</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">With content</div>
+      <textarea class="demo-textarea">아기가 정말 편하게 자네요. 소아재활 전문의가 설계한 만큼 신뢰가 갑니다. 커버도 유기농 코튼이라 안심하고 사용합니다.</textarea>
+      <div class="demo-charcount">128/500</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Error state</div>
+      <textarea class="demo-textarea demo-textarea--error" placeholder="리뷰 내용을 입력해주세요"></textarea>
+      <div class="demo-error-msg">리뷰 내용을 입력해주세요</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGINATION (§5.13)
+     ============================================================ -->
+<section class="ds-section" id="pagination">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Pagination</h2>
+    <p class="ds-section__desc">페이지 번호, 현재 페이지 하이라이트, disabled prev/next. §5.13</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Desktop: Full pagination</h3>
+    <div class="demo-pagination">
+      <button class="demo-page-btn demo-page-btn--disabled" disabled aria-label="이전">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="demo-page-btn">1</button>
+      <button class="demo-page-btn">2</button>
+      <button class="demo-page-btn demo-page-btn--active" aria-current="page">3</button>
+      <button class="demo-page-btn">4</button>
+      <button class="demo-page-btn">5</button>
+      <span class="demo-page-ellipsis">...</span>
+      <button class="demo-page-btn">20</button>
+      <button class="demo-page-btn" aria-label="다음">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Mobile: Simplified</h3>
+    <div style="font-family: var(--font-kr-body); font-size: 14px; color: var(--color-text-secondary);">
+      <span style="color: var(--color-primary); font-weight: 600;">3</span> / 20
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-1);">Mobile: prev/next + "3/20" text only</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUANTITY SELECTOR (§5.14)
+     ============================================================ -->
+<section class="ds-section" id="quantity">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Quantity Selector</h2>
+    <p class="ds-section__desc">[-] [number] [+] horizontal control. Min disabled at 1. §5.14</p>
+  </div>
+
+  <div style="display: flex; gap: var(--space-6); align-items: center; flex-wrap: wrap;">
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">At minimum (1)</div>
+      <div class="demo-qty">
+        <button class="demo-qty-btn" disabled aria-label="감소">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="demo-qty-value">1</div>
+        <button class="demo-qty-btn" aria-label="증가">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">Normal (2)</div>
+      <div class="demo-qty" id="qty-demo">
+        <button class="demo-qty-btn" id="qty-minus" aria-label="감소">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="demo-qty-value" id="qty-value">2</div>
+        <button class="demo-qty-btn" id="qty-plus" aria-label="증가">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RATING / STARS (§5.15)
+     ============================================================ -->
+<section class="ds-section" id="rating">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Rating / Stars</h2>
+    <p class="ds-section__desc">3 sizes: 20px inline, 24px card, 32px review-write. §5.15</p>
+  </div>
+
+  <div style="display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-end;">
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">20px (inline)</div>
+      <div class="demo-stars">
+        <span class="demo-star demo-star--filled"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      </div>
+      <span class="demo-rating-number" style="font-size: 14px;">4.0</span>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">24px (card)</div>
+      <div class="demo-stars">
+        <span class="demo-star demo-star--filled"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--half" style="position:relative;overflow:hidden;">
+          <svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" style="position:relative;z-index:1;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#DDA15E" stroke="#DDA15E"/></svg>
+          <span style="position:absolute;top:0;left:50%;width:50%;height:100%;background:var(--color-border);z-index:2;"></span>
+        </span>
+      </div>
+      <span class="demo-rating-number" style="font-size: 16px;">4.5</span>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-2);">32px (review write)</div>
+      <div class="demo-stars">
+        <span class="demo-star demo-star--filled"><svg width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star demo-star--filled"><svg width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="demo-star"><svg width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      </div>
+      <span class="demo-rating-number" style="font-size: 20px;">4.0</span>
+    </div>
+  </div>
+  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-3);">
+    Filled: --color-accent (#DDA15E) / Empty: --color-border (#E2DED5) / Numeric: Cabinet Grotesk 600
+  </div>
+</section>
+
+<!-- ============================================================
+     CAROUSEL / GALLERY (§5.16)
+     ============================================================ -->
+<section class="ds-section" id="carousel">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Carousel / Gallery</h2>
+    <p class="ds-section__desc">1:1 메인 이미지, 64px 썸네일, 도트 인디케이터. §5.16</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Static Demo</h3>
+    <div class="demo-carousel">
+      <div class="demo-carousel-main">
+        Product Image 1:1
+        <div class="demo-carousel-dots">
+          <button class="demo-carousel-dot demo-carousel-dot--active" aria-label="이미지 1"></button>
+          <button class="demo-carousel-dot" aria-label="이미지 2"></button>
+          <button class="demo-carousel-dot" aria-label="이미지 3"></button>
+          <button class="demo-carousel-dot" aria-label="이미지 4"></button>
+        </div>
+      </div>
+      <div class="demo-carousel-thumbs">
+        <div class="demo-carousel-thumb demo-carousel-thumb--active">T1</div>
+        <div class="demo-carousel-thumb">T2</div>
+        <div class="demo-carousel-thumb">T3</div>
+        <div class="demo-carousel-thumb">T4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Specs</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3); overflow-x: auto;">
+      <table class="ds-specs-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Main image ratio</td><td><span class="mono">1:1 (mobile), 4:3 (desktop)</span></td></tr>
+          <tr><td>Thumbnail size</td><td><span class="mono">64×64px mobile, 80×80px desktop</span></td></tr>
+          <tr><td>Thumbnail gap</td><td><span class="mono">--space-2 (8px)</span></td></tr>
+          <tr><td>Thumbnail active</td><td><span class="mono">border: 2px solid --color-primary</span></td></tr>
+          <tr><td>Thumbnail radius</td><td><span class="mono">--radius-lg (8px)</span></td></tr>
+          <tr><td>Dot indicators</td><td><span class="mono">8px, --color-border / --color-primary</span></td></tr>
+          <tr><td>Animation</td><td><span class="mono">--duration-normal (300ms), --ease-out</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SAMPLE HERO
+     ============================================================ -->
+<section class="ds-section" id="hero">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Sample Hero</h2>
+    <p class="ds-section__desc">히어로 섹션 목업 — headline + body + CTA.</p>
+  </div>
+
+  <div class="hero-sample">
+    <div class="hero-sample__text">
+      <div class="hero-sample__overline">Clinically Designed by Pediatric Specialists</div>
+      <h2 class="hero-sample__headline">아기의 자세를 생각한 설계,<br>과학을 바탕으로</h2>
+      <p class="hero-sample__body">
+        소아재활 전문의의 임상 경험을 바탕으로 설계된 <span style="font-family: var(--font-en-display); font-weight: 600;">AiBrio Body Mattress</span>. 
+        영유아의 성장 발달에 필수적인 올바른 자세를 자연스럽게 지원합니다.
+      </p>
+      <div class="hero-sample__actions">
+        <button class="btn btn--primary btn--lg">자세히 보기</button>
+        <button class="btn btn--secondary btn--lg">구매하기</button>
+      </div>
+    </div>
+    <div class="hero-sample__visual">
+      <div class="hero-sample__visual-label">
+        Product Image Area<br>
+        <span style="font-size: 10px; opacity: 0.6;">AiBrio Body Mattress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SAMPLE PRODUCT CARD
+     ============================================================ -->
+<section class="ds-section" id="product">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Sample Product Card</h2>
+    <p class="ds-section__desc">상품 카드 — 이미지, 제목, 가격, 배지.</p>
+  </div>
+
+  <div class="product-card-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-card__image">
+        <span class="product-card__image-label">Product Image</span>
+        <span class="product-card__badge product-card__badge--accent">BEST</span>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__title">AiBrio 바디매트리스 Classic</div>
+        <div class="product-card__subtitle">소아재활 전문의 설계 / KC 인증</div>
+        <div class="product-card__price">₩189,000 <span>FREE 배송</span></div>
+        <div class="product-card__tags">
+          <span class="tag tag--primary">KC 인증</span>
+          <span class="tag tag--accent">전문의 설계</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-card__image">
+        <span class="product-card__image-label">Product Image</span>
+        <span class="product-card__badge product-card__badge--primary">NEW</span>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__title">AiBrio 바디매트리스 Premium</div>
+        <div class="product-card__subtitle">3중 구조 / 항균 소재 / 특허 기반</div>
+        <div class="product-card__price">₩259,000 <span>FREE 배송</span></div>
+        <div class="product-card__tags">
+          <span class="tag tag--primary">KC 인증</span>
+          <span class="tag tag--accent">특허 기반</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-card__image">
+        <span class="product-card__image-label">Product Image</span>
+        <span class="product-card__badge product-card__badge--accent">20% OFF</span>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__title">AiBrio 커버 세트</div>
+        <div class="product-card__subtitle">유기농 코튼 / 교체용 커버</div>
+        <div class="product-card__price">₩39,000 <span>₩49,000</span></div>
+        <div class="product-card__tags">
+          <span class="tag tag--primary">유기농</span>
+          <span class="tag tag--accent">할인</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-card__image">
+        <span class="product-card__image-label">Product Image</span>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__title">AiBrio 쿠션 보조 패드</div>
+        <div class="product-card__subtitle">자세 교정 보조 / 모든 매트리스 호환</div>
+        <div class="product-card__price">₩59,000 <span>FREE 배송</span></div>
+        <div class="product-card__tags">
+          <span class="tag tag--primary">호환</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINK STYLES (§14)
+     ============================================================ -->
+<section class="ds-section" id="links">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Link Styles</h2>
+    <p class="ds-section__desc">Inline text link, navigation link variants. §14</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Inline Text Link</h3>
+    <p style="font-family: var(--font-kr-body); font-size: 16px; color: var(--color-text-secondary); line-height: 1.7; max-width: 600px;">
+      <a href="#" class="demo-link">AiBrio</a>는 소아재활 전문의가 개발한 영유아 바디매트리스 브랜드입니다. 제품에 대해 <a href="#" class="demo-link">더 알아보기</a>
+    </p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Link States</h3>
+    <div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 600px;">
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); width: 80px;">Default</span>
+        <a href="#" class="demo-link" onclick="return false">기본 링크 상태</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); width: 80px;">Hover</span>
+        <span style="color: var(--color-primary-dark); text-decoration: underline;">호버 상태 (진한 녹색, 실선)</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-3);">
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); width: 80px;">Focus</span>
+        <span style="color: var(--color-primary); text-decoration: underline; outline: 2px solid var(--color-primary); outline-offset: 2px; padding: 2px 4px;">포커스 상태</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Navigation Link (no underline)</h3>
+    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+      <a href="#" class="demo-link demo-link--nav" onclick="return false">전체 상품</a>
+      <a href="#" class="demo-link demo-link--nav" onclick="return false">브랜드 스토리</a>
+      <a href="#" class="demo-link demo-link--nav" onclick="return false">고객센터</a>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-2);">
+      Header nav: no underline, hover → underline + --color-primary
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACCESSIBILITY (§15)
+     ============================================================ -->
+<section class="ds-section" id="accessibility">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Accessibility</h2>
+    <p class="ds-section__desc">WCAG AA contrast ratios, focus ring specs. §15</p>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Color Contrast Ratios (against #FDFCF8 bg)</h3>
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-3);">
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-text-primary); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-text-primary (#1A1A1A)</div>
+          <div class="contrast-ratio">16.2:1</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AAA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-text-secondary); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-text-secondary (#4A4A4A)</div>
+          <div class="contrast-ratio">8.5:1</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AAA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-text-muted); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-text-muted (#6B6B6B)</div>
+          <div class="contrast-ratio">5.1:1</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-primary); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-primary (#2D6A4F)</div>
+          <div class="contrast-ratio">5.8:1 normal / 7.2:1 large</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-accent); color: var(--color-text-primary);">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-accent (#DDA15E) on #FDFCF8</div>
+          <div class="contrast-ratio">2.4:1 — insufficient for text</div>
+        </div>
+        <span class="contrast-badge contrast-badge--fail">FAIL</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-accent-dark); color: var(--color-text-primary);">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-accent-dark bg with --color-text-on-accent (#1A1A1A)</div>
+          <div class="contrast-ratio">normal-size CTA fill</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">CTA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-error); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-error (#C1292E) on #FDFCF8</div>
+          <div class="contrast-ratio">5.4:1</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AA</span>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-swatch" style="background: var(--color-info); color: white;">Aa</div>
+        <div class="contrast-info">
+          <div class="contrast-label">--color-info (#3A7CA5) on #FDFCF8</div>
+          <div class="contrast-ratio">4.8:1</div>
+        </div>
+        <span class="contrast-badge contrast-badge--pass">AA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-subsection">
+    <h3 class="ds-subsection__title">Focus Ring Spec</h3>
+    <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: var(--space-3);">
+      모든 인터랙티브 요소: <span style="font-family: var(--font-mono); font-size: 13px; color: var(--color-primary);">:focus-visible + 2px solid outline, 2px offset, color: --color-focus-ring</span>
+    </p>
+    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center;">
+      <div class="focus-ring-demo">Focus 상태 데모</div>
+      <button class="btn btn--primary btn--md" style="outline: 2px solid var(--color-focus-ring); outline-offset: 2px;">버튼 포커스</button>
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: var(--space-3);">
+      WCAG AA: Focus indicators ≥ 3:1 against adjacent colors
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOKEN REFERENCE
+     ============================================================ -->
+<section class="ds-section" id="tokens">
+  <div class="ds-section__header">
+    <h2 class="ds-section__title">Token Reference</h2>
+    <p class="ds-section__desc">전체 CSS Custom Properties 요약.</p>
+  </div>
+
+  <div style="background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-4); overflow-x: auto;">
+    <pre style="font-family: var(--font-mono); font-size: 12px; line-height: 1.8; color: var(--color-text-secondary); white-space: pre-wrap; word-break: break-all;"><code>:root {
+  /* Colors — Primary */
+  --color-primary: #2D6A4F;
+  --color-primary-light: #40916C;
+  --color-primary-dark: #1B4332;
+  --color-primary-subtle: #E8F0EB;
+
+  /* Colors — Accent */
+  --color-accent: #DDA15E;
+  --color-accent-light: #E8BD85;
+  --color-accent-dark: #BC8A5F;
+  --color-accent-subtle: #FDF3E4;
+
+  /* Colors — Neutral */
+  --color-bg: #FDFCF8;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F0EDE5;
+  --color-border: #E2DED5;
+  --color-border-light: #EDE9DF;
+
+  /* Colors — Text */
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #6B6B6B;
+  --color-text-inverse: #FFFFFF;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #1A1A1A;
+
+  /* Colors — Semantic */
+  --color-success: #3C8F66;
+  --color-warning: #8E5A20;
+  --color-warning-bg: #FDF3E4;
+  --color-error: #C1292E;
+  --color-info: #3A7CA5;
+
+  /* Semantic aliases */
+  --color-focus-ring: var(--color-primary);
+  --color-focus-ring-soft: var(--color-primary-subtle);
+  --color-button-primary-bg: var(--color-primary);
+  --color-button-primary-bg-hover: var(--color-primary-dark);
+  --color-button-primary-bg-active: var(--color-primary-dark);
+  --color-button-accent-bg: var(--color-accent-dark);
+  --color-button-accent-bg-hover: var(--color-accent);
+  --color-button-accent-bg-active: var(--color-accent-dark);
+
+  /* Typography */
+  --font-kr-headline: 'MaruBuri', 'Noto Serif KR', serif;
+  --font-kr-body: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-en-display: 'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-en-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+
+  /* Spacing (8px base) */
+  --space-0: 0;
+  --space-1: 4px;  --space-2: 8px;   --space-3: 16px;
+  --space-4: 24px; --space-5: 32px;  --space-6: 48px;
+  --space-7: 64px; --space-8: 80px;  --space-9: 96px;
+
+  /* Radius */
+  --radius-xs: 2px;  --radius-sm: 4px;  --radius-md: 6px;
+  --radius-lg: 8px;  --radius-xl: 12px; --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-xl: 0 8px 32px rgba(0,0,0,0.12);
+
+  /* Motion */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+
+  /* Z-index layers */
+  --z-skeleton: 1;
+  --z-floating-cs: 900;
+  --z-header: 1000;
+  --z-header-dropdown: 1100;
+  --z-mobile-drawer: 1500;
+  --z-overlay-backdrop: 1800;
+  --z-tooltip: 1900;
+  --z-modal: 2000;
+  --z-toast: 2100;
+
+  /* Layout — UPDATED v1.2 */
+  --container-max: 1200px;
+  --breakpoint-mobile: 375px;
+  --breakpoint-mobile-l: 428px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-desktop-l: 1440px;
+  --header-height-mobile: 56px;
+  --header-height-mobile-shrunk: 48px;
+  --header-height-desktop: 80px;
+  --header-height-desktop-shrunk: 56px;
+}</code></pre>
+  </div>
+</section>
+
+<!-- Footer -->
+<div style="padding: var(--space-5) 0; border-top: 1px solid var(--color-border-light); margin-top: var(--space-6); text-align: center;">
+  <div style="font-family: var(--font-en-display); font-size: 13px; font-weight: 600; color: var(--color-text-muted); letter-spacing: 0.04em;">AiBrio Design System v1.2</div>
+  <div style="font-size: 12px; color: var(--color-text-muted); margin-top: var(--space-1);">Organic Warmth + Serif Authority / Updated 2026-04-24</div>
+</div>
+
+</main>
+</div>
+
+<!-- Modal overlay -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div style="font-family: var(--font-kr-headline); font-size: 20px; font-weight: 600; margin-bottom: var(--space-2);">모달 데모</div>
+    <div style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: var(--space-4); line-height: 1.7;">이것은 모달 열림 애니메이션 데모입니다. 300ms ease-out으로 열리고 200ms ease-in으로 닫힙니다.</div>
+    <button class="btn btn--primary btn--md" id="btn-close-modal" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Initialize Lucide Icons -->
+<script>
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+
+  // Active sidebar link tracking
+  const sections = document.querySelectorAll('.ds-section');
+  const navLinks = document.querySelectorAll('.sidebar-nav__link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.sidebar-nav__link[href="#${entry.target.id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '-10% 0px -70% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Accordion toggle
+  document.querySelectorAll('.accordion__trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.parentElement;
+      const isExpanded = item.classList.contains('accordion__item--expanded');
+      item.classList.toggle('accordion__item--expanded');
+      trigger.setAttribute('aria-expanded', !isExpanded);
+    });
+  });
+
+  // Modal
+  const modalOverlay = document.getElementById('modal-overlay');
+  document.getElementById('btn-show-modal').addEventListener('click', () => {
+    modalOverlay.classList.add('modal-overlay--visible');
+  });
+  document.getElementById('btn-close-modal').addEventListener('click', () => {
+    modalOverlay.classList.remove('modal-overlay--visible');
+  });
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      modalOverlay.classList.remove('modal-overlay--visible');
+    }
+  });
+
+  // Toast (motion demo)
+  let toastCount = 0;
+  document.getElementById('btn-show-toast').addEventListener('click', () => {
+    toastCount++;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = '장바구니에 추가되었습니다 (' + toastCount + ')';
+    document.getElementById('toast-container').appendChild(toast);
+    requestAnimationFrame(() => {
+      toast.classList.add('toast--visible');
+    });
+    setTimeout(() => {
+      toast.classList.remove('toast--visible');
+      toast.classList.add('toast--dismiss');
+      setTimeout(() => toast.remove(), 200);
+    }, 2500);
+  });
+
+  // ============================================================
+  // NEW: Modal Demo (§5.7)
+  // ============================================================
+  const modalDemoOverlay = document.createElement('div');
+  modalDemoOverlay.className = 'modal-demo-overlay';
+  modalDemoOverlay.id = 'modal-demo-overlay';
+  modalDemoOverlay.setAttribute('role', 'dialog');
+  modalDemoOverlay.setAttribute('aria-modal', 'true');
+  modalDemoOverlay.innerHTML = `
+    <div class="modal-demo-container">
+      <button class="modal-demo-close" id="modal-demo-close" aria-label="닫기">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-demo-title">구매 확인</div>
+      <div class="modal-demo-body">AiBrio 바디매트리스 Classic을 구매하시겠습니까? 배송은 평균 2-3일 소요됩니다.</div>
+      <div class="modal-demo-actions">
+        <button class="btn btn--ghost btn--md" id="modal-demo-cancel">취소</button>
+        <button class="btn btn--primary btn--md" id="modal-demo-confirm">구매하기</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modalDemoOverlay);
+
+  function openModalDemo() { modalDemoOverlay.classList.add('is-open'); }
+  function closeModalDemo() { modalDemoOverlay.classList.remove('is-open'); }
+
+  document.getElementById('btn-open-modal-demo').addEventListener('click', openModalDemo);
+  document.getElementById('modal-demo-close').addEventListener('click', closeModalDemo);
+  document.getElementById('modal-demo-cancel').addEventListener('click', closeModalDemo);
+  document.getElementById('modal-demo-confirm').addEventListener('click', () => { closeModalDemo(); });
+  modalDemoOverlay.addEventListener('click', (e) => { if (e.target === modalDemoOverlay) closeModalDemo(); });
+
+  // ============================================================
+  // NEW: Toast Demo (§5.8) — interactive button
+  // ============================================================
+  let toastDemoIdx = 0;
+  const toastTypes = [
+    { type: 'success', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', text: '장바구니에 추가되었습니다', color: 'var(--color-success)' },
+    { type: 'error', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', text: '결제에 실패했습니다', color: 'var(--color-error)' },
+    { type: 'info', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', text: '무료 배송 안내', color: 'var(--color-info)' }
+  ];
+
+  document.getElementById('btn-toast-demo').addEventListener('click', () => {
+    const t = toastTypes[toastDemoIdx % toastTypes.length];
+    toastDemoIdx++;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.style.borderLeft = '4px solid ' + t.color;
+    toast.innerHTML = '<div style="display:flex;align-items:flex-start;gap:12px;"><div style="color:' + t.color + ';flex-shrink:0;">' + t.icon + '</div><div>' + t.text + '</div></div>';
+    document.getElementById('toast-container').appendChild(toast);
+    requestAnimationFrame(() => { toast.classList.add('toast--visible'); });
+    const dismissTime = t.type === 'error' ? 8000 : 5000;
+    setTimeout(() => {
+      toast.classList.remove('toast--visible');
+      toast.classList.add('toast--dismiss');
+      setTimeout(() => toast.remove(), 200);
+    }, dismissTime);
+  });
+
+  // ============================================================
+  // NEW: Tabs (§5.9)
+  // ============================================================
+  document.querySelectorAll('#demo-tabs .demo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = tab.dataset.tab;
+      // Update tabs
+      document.querySelectorAll('#demo-tabs .demo-tab').forEach(t => {
+        t.classList.remove('demo-tab--active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('demo-tab--active');
+      tab.setAttribute('aria-selected', 'true');
+      // Update panels
+      document.querySelectorAll('[id^="demo-tab-panel-"]').forEach(p => p.style.display = 'none');
+      const panel = document.getElementById('demo-tab-panel-' + idx);
+      if (panel) panel.style.display = 'block';
+    });
+  });
+
+  // ============================================================
+  // NEW: Dropdown (§5.10)
+  // ============================================================
+  const ddTrigger = document.querySelector('#dropdown-closed .dropdown-trigger');
+  const ddMenu = document.createElement('div');
+  ddMenu.className = 'dropdown-menu';
+  ddMenu.innerHTML = `
+    <div class="dropdown-option">Mini (70×130cm)</div>
+    <div class="dropdown-option dropdown-option--selected">Standard (90×150cm)</div>
+    <div class="dropdown-option">Large (120×180cm)</div>
+    <div class="dropdown-option">XL (140×200cm)</div>
+  `;
+  document.getElementById('dropdown-closed').appendChild(ddMenu);
+
+  if (ddTrigger) {
+    ddTrigger.addEventListener('click', () => {
+      const isOpen = ddMenu.classList.contains('is-open');
+      ddMenu.classList.toggle('is-open');
+      ddTrigger.classList.toggle('is-open');
+    });
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#dropdown-closed') && !e.target.closest('#dropdown-open')) {
+      if (ddMenu) ddMenu.classList.remove('is-open');
+      if (ddTrigger) ddTrigger.classList.remove('is-open');
+    }
+  });
+
+  // ============================================================
+  // NEW: Quantity Selector (§5.14)
+  // ============================================================
+  let qtyValue = 2;
+  const qtyDisplay = document.getElementById('qty-value');
+  const qtyMinus = document.getElementById('qty-minus');
+  const qtyPlus = document.getElementById('qty-plus');
+
+  if (qtyMinus && qtyPlus && qtyDisplay) {
+    qtyMinus.addEventListener('click', () => {
+      if (qtyValue > 1) {
+        qtyValue--;
+        qtyDisplay.textContent = qtyValue;
+        qtyMinus.disabled = qtyValue <= 1;
+      }
+    });
+    qtyPlus.addEventListener('click', () => {
+      if (qtyValue < 99) {
+        qtyValue++;
+        qtyDisplay.textContent = qtyValue;
+        qtyMinus.disabled = false;
+      }
+    });
+  }
+</script>
+</body>
+</html>
